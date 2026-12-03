@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08524D">
+<link rel="manifest" href="manifest.webmanifest">
+<title>LifeVault · MyLife OS</title>
+<style>
+:root{--bg:#F2F6F4;--card:#fff;--ink:#10222A;--mute:#5E7276;--line:#E1E9E6;--acc:#0B7A6E;--accT:#fff;--warn:#9A4A06;--warnbg:#FDEBD3;--bad:#B42318;--badbg:#FCE0DC;--ok:#1E7A46;--okbg:#DDF2E5;--sh:0 4px 16px rgba(16,34,42,.07);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1719;--card:#152427;--ink:#E6F0EE;--mute:#92A9A8;--line:#233638;--acc:#4CC2B2;--accT:#06201D;--warn:#F0A860;--warnbg:#3A2A14;--bad:#FF8A7A;--badbg:#3E1C18;--ok:#7BD9A0;--okbg:#14301F;--sh:0 4px 16px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1719;--card:#152427;--ink:#E6F0EE;--mute:#92A9A8;--line:#233638;--acc:#4CC2B2;--accT:#06201D;--warn:#F0A860;--warnbg:#3A2A14;--bad:#FF8A7A;--badbg:#3E1C18;--ok:#7BD9A0;--okbg:#14301F;--sh:0 4px 16px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Inter",system-ui,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#app{max-width:520px;margin:0 auto;padding:16px 16px 110px}
+h1{font:700 26px/1.15 "Iowan Old Style",Georgia,serif;margin:6px 0 4px}
+h2{font-size:15px;font-weight:700;margin:24px 2px 10px}
+.sub{color:var(--mute);margin:0 0 12px}
+.hero{background:linear-gradient(150deg,#08524D,#0E8A7C 70%,#2BB59A);color:#fff;margin:-16px -16px 14px;padding:26px 22px 24px;border-radius:0 0 30px 30px;box-shadow:var(--sh)}
+.hero small{opacity:.8;font-weight:600}.hero h1{color:#fff;font-size:30px;margin:4px 0 6px}.hero p{margin:0;opacity:.92;font-weight:500}
+.card{background:var(--card);border-radius:20px;padding:4px 16px;box-shadow:var(--sh)}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.row:last-child{border-bottom:0}.row:active{opacity:.6}
+.ic{font-size:20px;width:40px;height:40px;border-radius:13px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none}
+.grow{flex:1;min-width:0}
+.t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--okbg);color:var(--ok);white-space:nowrap;flex:none}
+.chip.w{background:var(--warnbg);color:var(--warn)}.chip.b{background:var(--badbg);color:var(--bad)}.chip.n{background:var(--bg);color:var(--mute)}
+.alert{background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:center;cursor:pointer;box-shadow:var(--sh);border-left:5px solid var(--warn)}
+.alert.b{border-left-color:var(--bad)}
+.tabs{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(10px + env(safe-area-inset-bottom,0px));z-index:5;pointer-events:none}
+.tabs div{display:flex;max-width:496px;margin:auto;background:var(--card);border-radius:24px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:6px;pointer-events:auto}
+.tabs button{flex:1;background:0;border:0;color:var(--mute);padding:7px 0;border-radius:18px;font:600 11px system-ui;display:flex;flex-direction:column;align-items:center;gap:1px}
+.tabs button span{font-size:20px}.tabs button.on{color:var(--acc);background:var(--bg)}
+.fab{position:fixed;right:20px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:20px;border:0;background:var(--acc);color:var(--accT);font-size:30px;box-shadow:0 8px 22px rgba(11,122,110,.45);z-index:6}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--acc);color:var(--accT);border:0;border-radius:14px;padding:12px 18px;font-weight:700}
+.btn.o{background:var(--bg);border:0;color:var(--ink)}.btn.d{background:var(--badbg);color:var(--bad)}
+.btn.s{padding:7px 12px;font-size:13px;border-radius:10px}
+input,select,textarea{width:100%;background:var(--bg);border:1.5px solid transparent;border-radius:12px;padding:12px;margin:4px 0 10px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+label{font-size:13px;color:var(--mute);font-weight:600}
+.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:520px;max-height:92%;overflow:auto;border-radius:26px 26px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet h3{margin:0 0 12px;font:700 21px "Iowan Old Style",Georgia,serif}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 10px;margin:0 -16px;scrollbar-width:none}
+.chips button{flex:none;border:0;background:var(--card);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;box-shadow:var(--sh)}
+.chips button.on{background:var(--acc);color:var(--accT)}
+.bub{padding:11px 14px;border-radius:18px;margin:8px 0;max-width:92%}
+.bub.u{background:var(--acc);color:var(--accT);margin-left:auto;border-bottom-right-radius:6px}.bub.a{background:var(--card);box-shadow:var(--sh);border-bottom-left-radius:6px}
+.bub ul{margin:6px 0 0;padding-left:18px}
+.askbar{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:8px 16px;z-index:4}
+.askbar div{max-width:520px;margin:auto;display:flex;gap:8px}.askbar input{margin:0;box-shadow:var(--sh);background:var(--card)}
+.lock{max-width:340px;margin:12vh auto 0;text-align:center}
+.big{font-size:52px}
+.kpi{display:flex;gap:10px}.kpi div{flex:1;background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--sh)}
+.kpi b{display:block;font:700 22px Georgia,serif}.kpi small{color:var(--mute)}
+.tk{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.tk:last-child{border:0}
+.tk input{width:22px;height:22px;margin:0;accent-color:var(--acc)}.done{text-decoration:line-through;color:var(--mute)}
+.x{background:0;border:0;color:var(--mute);font-size:20px}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="sheet"></div>
+<script>
+const T={doc:["📄","Document"],id:["🪪","ID / Passport"],ins:["🛡️","Insurance"],veh:["🚗","Vehicle"],war:["🧾","Warranty"],sub:["💳","Subscription"],med:["🩺","Medical"],acc:["🔑","Account info"],con:["☎️","Emergency contact"],exp:["🧮","Expense"]};
+const NOALERT=["exp","con","acc"];
+let S={items:[],tasks:[]},KEY=null,SALT=null,tab="home",flt="all",chat=[];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const TODAY=iso(new Date());
+const dd=n=>iso(new Date(Date.now()+n*864e5));
+const days=d=>Math.round((new Date(d+"T00:00")-new Date(TODAY+"T00:00"))/864e5);
+const uid=()=>Math.random().toString(36).slice(2,10);
+const inr=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:0});
+const fmt=d=>new Date(d+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+function due(d){const n=days(d);if(n<0)return["Overdue "+(-n)+"d","b"];if(n==0)return["Today","b"];if(n==1)return["Tomorrow","w"];if(n<=30)return["In "+n+" days",n<=14?"w":"w"];if(n<=60)return["In "+n+" days","n"];return["In "+Math.round(n/30)+" months","n"]}
+function rel(d){const n=days(d);if(n<0)return Math.abs(n)+" days ago";if(n==0)return"today";if(n==1)return"tomorrow";if(n<60)return"in "+n+" days";return"in "+Math.round(n/30)+" months"}
+
+/* ---------- encrypted local storage (AES-GCM, key from PIN) ---------- */
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
+const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function mkKey(pin,salt){const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:150000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function save(){try{const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},KEY,new TextEncoder().encode(JSON.stringify(S)));localStorage.setItem("lv",JSON.stringify({s:b64(SALT),i:b64(iv),d:b64(ct)}));remind()}catch(e){toast("Could not save on this device")}}
+async function load(pin){const o=JSON.parse(localStorage.getItem("lv"));SALT=unb(o.s);KEY=await mkKey(pin,SALT);const p=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb(o.i)},KEY,unb(o.d));S=JSON.parse(new TextDecoder().decode(p))}
+async function remind(){try{const LN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;if(!LN||!S.items)return;const p=await LN.requestPermissions();if(p.display!=="granted")return;const pe=await LN.getPending();if(pe.notifications.length)await LN.cancel(pe);const n=[];let k=1;S.items.forEach(i=>{if(!i.date||NOALERT.includes(i.type))return;[7,0].forEach(b=>{const d=new Date(i.date+"T09:00:00");d.setDate(d.getDate()-b);if(d>new Date())n.push({id:k++,title:T[i.type][1]+(b?" due in 7 days":" due today"),body:i.title,schedule:{at:d,allowWhileIdle:true}})})});if(n.length)await LN.schedule({notifications:n.slice(0,60)})}catch(e){}}
+function toast(m){const t=document.createElement("div");t.textContent=m;t.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:130px;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;z-index:30";document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+
+/* ---------- lock screen ---------- */
+function lockUI(setup,err){$("#app").innerHTML=`<div class="lock"><div class="big">🔐</div><h1>${setup?"Create your vault PIN":"Unlock LifeVault"}</h1>
+<p class="sub">${setup?"Your data is encrypted on this phone with this PIN. There is no server, so a forgotten PIN can’t be reset. Keep a backup.":"Enter your PIN to open your vault."}</p>
+<input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="4–8 digit PIN" style="text-align:center;font-size:22px;letter-spacing:6px">
+<p style="color:var(--bad);min-height:20px;margin:0 0 8px">${err||""}</p><button class="btn" style="width:100%" data-a="${setup?"setup":"unlock"}">${setup?"Create vault":"Unlock"}</button></div>`}
+async function doSetup(){const p=$("#pin").value;if(!/^\d{4,8}$/.test(p))return lockUI(true,"Use 4 to 8 digits.");SALT=crypto.getRandomValues(new Uint8Array(16));KEY=await mkKey(p,SALT);S=sample();await save();render()}
+async function doUnlock(){try{await load($("#pin").value);render()}catch(e){lockUI(false,"Wrong PIN. Try again.")}}
+function sample(){const I=(type,title,date,o={})=>({id:uid(),type,title,date,person:"Me",sample:1,...o});return{tasks:[{id:uid(),t:"Doctor appointment",time:"10:00",date:TODAY},{id:uid(),t:"Pick up groceries",time:"18:30",date:TODAY}],items:[
+I("id","Passport",dd(240),{note:"No. Z1234567 · issued Chennai"}),I("ins","Car insurance – Honda City",dd(35),{amount:14500,rep:"yearly",note:"Policy HC-88231 · ICICI Lombard"}),
+I("veh","Car service – Honda City",dd(12),{note:"Next service at 45,000 km"}),I("sub","Netflix",dd(1),{amount:649,rep:"monthly"}),I("sub","Spotify",dd(9),{amount:119,rep:"monthly"}),
+I("war","Washing machine warranty (LG)",dd(120),{note:"Invoice in Gmail, serial 77A21"}),I("ins","Health insurance – Family floater",dd(75),{amount:22000,rep:"yearly",person:"Family"}),
+I("med","Blood test report",dd(-20),{note:"HbA1c normal"}),I("acc","Bank – primary account",TODAY,{note:"SBI · IFSC SBIN0000XXX (no passwords here)"}),
+I("con","Priya (Spouse)","",{phone:"9876543210"}),I("con","Dr. Ravi (Family doctor)","",{phone:"9123456780"}),
+I("exp","Groceries",dd(-35),{amount:3200}),I("exp","Fuel",dd(-33),{amount:2400}),I("exp","Electricity bill",dd(-4),{amount:1850}),I("exp","Groceries",dd(-2),{amount:2100})]}}
+
+/* ---------- views ---------- */
+const attn=()=>S.items.filter(i=>i.date&&!NOALERT.includes(i.type)&&days(i.date)<=60).sort((a,b)=>days(a.date)-days(b.date));
+function rowHTML(i){const d=i.date&&i.type!="exp"&&i.type!="acc"?due(i.date):null;return`<div class="row" data-a="edit" data-id="${i.id}"><div class="ic">${T[i.type][0]}</div><div class="grow"><div class="t">${esc(i.title)}</div><div class="m">${esc([T[i.type][1],i.person&&i.person!="Me"?i.person:"",i.amount?inr(i.amount):"",i.phone||""].filter(Boolean).join(" · "))}</div></div>${d?`<span class="chip ${d[1]}">${d[0]}</span>`:i.type=="exp"?`<span class="chip n">${fmt(i.date).slice(0,6)}</span>`:""}</div>`}
+function home(){const a=attn(),h=new Date().getHours(),g=h<12?"Good morning":h<17?"Good afternoon":"Good evening";const tk=S.tasks.filter(t=>t.date==TODAY).sort((x,y)=>(x.time||"").localeCompare(y.time||""));
+return`<div class="hero"><small>${new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}</small><h1>${g} 👋</h1><p>${a.length?`${a.length} thing${a.length>1?"s":""} need your attention`:"All clear. Nothing needs attention."}</p></div>
+${a.slice(0,5).map(i=>{const d=due(i.date);return`<div class="alert ${d[1]=="b"?"b":""}" data-a="edit" data-id="${i.id}"><div class="ic">${T[i.type][0]}</div><div class="grow"><div class="t">${esc(i.title)}</div><div class="m">${days(i.date)<0?"Expired":"Due"} ${rel(i.date)} · ${fmt(i.date)}</div></div></div>`}).join("")}
+<h2>Today</h2><div class="card">${tk.map(t=>`<div class="tk"><input type="checkbox" ${t.done?"checked":""} data-a="tt" data-id="${t.id}"><div class="grow ${t.done?"done":""}">${t.time?`<b>${t.time}</b> `:""}${esc(t.t)}</div><button class="x" data-a="td" data-id="${t.id}">×</button></div>`).join("")||`<div class="m" style="padding:12px 0">Nothing planned today.</div>`}<div style="padding:8px 0"><button class="btn o s" data-a="addtask">+ Add task</button></div></div>
+<h2>Your life, organised</h2><div class="kpi" style="flex-wrap:wrap">${[["📄","Docs","vault"],["💰","Money","money"],["🚗","Vehicle","veh"],["👨‍👩‍👧","Family","family"],["🧠","Learn","learn"],["🤖","Ask MyLife","ask"]].map(x=>`<div style="flex:1 1 28%;text-align:center;cursor:pointer" data-a="go" data-id="${x[2]}"><span style="font-size:26px">${x[0]}</span><small style="display:block">${x[1]}</small></div>`).join("")}</div>`}
+function vault(){const list=S.items.filter(i=>i.type!="exp"&&(flt=="all"||i.type==flt));return`<h1>Vault</h1><p class="sub">${S.items.filter(i=>i.type!="exp").length} items, encrypted on this phone</p>
+<div class="chips"><button class="${flt=="all"?"on":""}" data-a="flt" data-id="all">All</button>${Object.keys(T).filter(k=>k!="exp").map(k=>`<button class="${flt==k?"on":""}" data-a="flt" data-id="${k}">${T[k][0]} ${T[k][1]}</button>`).join("")}</div>
+<div class="card">${list.map(rowHTML).join("")||`<div class="m" style="padding:14px 0">Nothing here yet. Tap + to add.</div>`}</div>`}
+function monthly(i){return i.rep=="monthly"?+i.amount||0:i.rep=="yearly"?(+i.amount||0)/12:0}
+function money(){const ym=TODAY.slice(0,7),ex=S.items.filter(i=>i.type=="exp").sort((a,b)=>b.date.localeCompare(a.date)),spent=ex.filter(i=>i.date.startsWith(ym)).reduce((s,i)=>s+(+i.amount||0),0),subs=S.items.filter(i=>i.type=="sub"),up=S.items.filter(i=>i.amount&&i.type!="exp"&&i.date&&days(i.date)<=30).sort((a,b)=>days(a.date)-days(b.date));
+return`<h1>Money</h1><div class="kpi"><div><small>Spent this month</small><b>${inr(spent)}</b></div><div><small>Subscriptions / month</small><b>${inr(subs.reduce((s,i)=>s+monthly(i),0))}</b></div></div>
+<h2>Payments due in 30 days</h2><div class="card">${up.map(i=>rowHTML(i).replace("</div></div>"+(i.type?"":""),"</div></div>")+(i.rep?`<div style="padding:0 0 10px 44px"><button class="btn o s" data-a="paid" data-id="${i.id}">Mark paid / renewed</button></div>`:"")).join("")||`<div class="m" style="padding:12px 0">No payments due soon.</div>`}</div>
+<h2>Subscriptions</h2><div class="card">${subs.map(rowHTML).join("")||`<div class="m" style="padding:12px 0">No subscriptions yet.</div>`}</div>
+<h2>Expenses</h2><div class="card">${ex.slice(0,12).map(rowHTML).join("")||`<div class="m" style="padding:12px 0">Log an expense with +.</div>`}</div>`}
+function family(){const people={};S.items.filter(i=>i.type!="exp"&&i.type!="con").forEach(i=>(people[i.person||"Me"]=people[i.person||"Me"]||[]).push(i));const cons=S.items.filter(i=>i.type=="con");
+return`<h1>Family</h1><p class="sub">Emergency contacts and who each document belongs to</p><h2>Emergency contacts</h2><div class="card">${cons.map(c=>`<div class="row" data-a="edit" data-id="${c.id}"><div class="ic">☎️</div><div class="grow"><div class="t">${esc(c.title)}</div><div class="m">${esc(c.phone||"")}</div></div>${c.phone?`<a class="btn s" href="tel:${esc(c.phone)}" onclick="event.stopPropagation()" style="text-decoration:none">Call</a>`:""}</div>`).join("")||`<div class="m" style="padding:12px 0">Add a contact with +.</div>`}</div>
+${Object.keys(people).map(p=>`<h2>${esc(p)}</h2><div class="card">${people[p].map(rowHTML).join("")}</div>`).join("")}<p class="sub" style="margin-top:14px">Open any item and tap Share to send a summary to family on WhatsApp or SMS.</p>`}
+function learn(){return`<h1>Learn</h1><p class="sub">Quick checklists that work offline</p><div class="card">${Object.entries(TIPS).map(([k,v])=>`<div class="row" data-a="tip" data-id="${k}"><div class="ic">${v[0]}</div><div class="grow t">${v[1]}</div></div>`).join("")}</div>`}
+function askV(){return`<h1>Ask MyLife</h1><p class="sub">Answers come from your vault, on this phone.</p>${chat.length?chat.map(m=>`<div class="bub ${m.r}">${m.h}</div>`).join(""):`<div class="chips" style="flex-wrap:wrap;margin:0;padding:0">${["When does my car insurance expire?","How much did I spend last month?","Show me all documents related to my car","What payments are due this week?","My washing machine isn’t working","What do I need before travelling to Japan?"].map(q=>`<button data-a="q" data-id="${esc(q)}">${esc(q)}</button>`).join("")}</div>`}<div style="height:70px"></div><div class="askbar"><div><input id="q" placeholder="Ask about your life…" enterkeyhint="send"><button class="btn" data-a="askgo">Ask</button></div></div>`}
+function render(){const v={home,vault,money,family,learn,ask:askV}[tab]();$("#app").innerHTML=v+`<div class="tabs"><div>${[["home","🏠","Home"],["vault","📄","Vault"],["money","💰","Money"],["family","👨‍👩‍👧","Family"],["ask","🤖","Ask"]].map(t=>`<button class="${tab==t[0]?"on":""}" data-a="go" data-id="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join("")}</div></div>`+(tab!="ask"?`<button class="fab" data-a="add" aria-label="Add">+</button><div style="text-align:center;margin-top:24px"><button class="btn o s" data-a="more">Settings & backup</button></div>`:"");window.scrollTo(0,tab=="ask"?document.body.scrollHeight:0)}
+
+/* ---------- sheets / forms ---------- */
+function sheet(h){$("#sheet").innerHTML=`<div class="sheetbg" data-a="close"><div class="sheet" onclick="event.stopPropagation()">${h}</div></div>`}
+function form(it){const n=!it;it=it||{type:tab=="money"?"exp":flt!="all"?flt:"doc",person:"Me",date:""};return sheet(`<h3>${n?"Add to vault":"Edit item"}</h3>
+<label>Type</label><select id="f_type" onchange="document.getElementById('f_ph').style.display=this.value=='con'?'block':'none'">${Object.keys(T).map(k=>`<option value="${k}" ${it.type==k?"selected":""}>${T[k][0]} ${T[k][1]}</option>`).join("")}</select>
+<label>Title</label><input id="f_title" value="${esc(it.title)}" placeholder="e.g. Car insurance – Honda City">
+<label>Expiry, due or payment date</label><input id="f_date" type="date" value="${it.date||""}">
+<label>Amount (₹)</label><input id="f_amt" type="number" inputmode="decimal" value="${it.amount||""}">
+<label>Repeats</label><select id="f_rep">${[["","Does not repeat"],["monthly","Monthly"],["yearly","Yearly"]].map(o=>`<option value="${o[0]}" ${(it.rep||"")==o[0]?"selected":""}>${o[1]}</option>`).join("")}</select>
+<label>For whom</label><input id="f_person" value="${esc(it.person||"Me")}" placeholder="Me, Spouse, Dad…">
+<div id="f_ph" style="display:${it.type=="con"?"block":"none"}"><label>Phone</label><input id="f_phone" inputmode="tel" value="${esc(it.phone||"")}"></div>
+<label>Notes (policy no., where the paper copy is…)</label><textarea id="f_note" rows="3">${esc(it.note||"")}</textarea>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="saveitem" data-id="${it.id||""}">Save</button>${n?"":`<button class="btn o" data-a="share" data-id="${it.id}">Share</button><button class="btn d" data-a="del" data-id="${it.id}">Delete</button>`}<button class="btn o" data-a="close">Cancel</button></div>`)}
+function taskForm(){sheet(`<h3>Add task</h3><label>What</label><input id="t_t"><label>Time</label><input id="t_time" type="time"><label>Date</label><input id="t_date" type="date" value="${TODAY}"><button class="btn" data-a="savetask">Save</button>`)}
+function more(){sheet(`<h3>Settings & backup</h3><p class="sub">Everything lives on this phone, encrypted. Copy a backup and keep it in your own email, Drive or notes.</p>
+<textarea id="bk" rows="5" placeholder="Paste a backup here to restore"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="bkcopy">Copy backup</button><button class="btn o" data-a="bkrestore">Restore from pasted</button></div>
+<div style="height:14px"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn o" data-a="clearsample">Remove sample data</button><button class="btn o" data-a="lockn">Lock now</button><button class="btn d" data-a="wipe">Erase everything</button></div>
+<p class="sub" style="margin-top:14px">Install on Android: open this page in Chrome, tap ⋮ then Add to Home screen.</p>`)}
+
+/* ---------- Ask MyLife (on-device) ---------- */
+const TIPS={washing:["🧺","Washing machine not working","Check the socket and that the door or lid is fully shut|Open the water tap and straighten the inlet hose|Clean the drain filter and check the drain hose|Don’t overload the drum, and spread clothes evenly if it won’t spin|Switch off for a minute, then restart|Still stuck? Note the error code and call service while under warranty"],
+fridge:["🧊","Fridge not cooling","Check power and that the thermostat isn’t set to low|Keep 10 cm gap behind the fridge for airflow|Clean the condenser coils and door seals|Don’t overfill; leave room for air to flow|Defrost if ice has built up"],
+ac:["❄️","AC not cooling","Clean or replace the filters|Check the remote mode is Cool and the temperature is below room temperature|Make sure the outdoor unit isn’t blocked or dusty|Check the MCB and stabiliser|Service the gas level if it’s been 2+ years"],
+wifi:["📶","Wi‑Fi or internet down","Restart the router: off for 30 seconds, then on|Check whether other devices are also affected|Move closer or change the Wi‑Fi channel|Check the broadband bill and the provider’s outage page|Call the provider with your account number"],
+travel:["✈️","Before international travel","Passport valid 6+ months after you return|Visa or e‑visa for your passport (check the embassy website)|Travel and health insurance|Forex or an international card|Flights, hotel and return ticket copies offline|Vaccination or health rules for the country|Emergency contacts and copies of documents in this vault"]};
+const STOP=new Set("when does what the are all show documents document related expire expires expiry renew date have for and how much this that with about please tell list files file due was were did last month week from you your can".split(" "));
+const SYN={car:"vehicle",bike:"vehicle",auto:"vehicle",health:"medical",doctor:"medical",hospital:"medical",phone:"contact",id:"passport",visa:"passport"};
+function find(l){const w=l.replace(/[^a-z0-9 ]/g," ").split(/\s+/).map(x=>x.replace(/s$/,"")).filter(x=>x.length>2&&!STOP.has(x));if(!w.length)return[];return S.items.map(i=>{const tx=(i.title+" "+T[i.type][1]+" "+(i.note||"")+" "+(i.person||"")).toLowerCase();return{i,s:w.filter(x=>tx.includes(x)||(SYN[x]&&tx.includes(SYN[x]))).length}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||(a.i.date||"9").localeCompare(b.i.date||"9")).map(x=>x.i)}
+const li=a=>"<ul>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+const tipHTML=k=>{const v=TIPS[k];return`<b>${v[1]}</b>`+li(v[2].split("|"))};
+function answer(q){const l=q.toLowerCase();
+if(/japan|travel|trip|abroad|overseas|visa/.test(l)){const p=S.items.find(i=>i.type=="id"&&/passport/i.test(i.title)&&i.date);return`<b>Before you travel${/japan/.test(l)?" to Japan":""}</b>`+li(TIPS.travel[2].split("|"))+(p?`<p>Your passport expires ${fmt(p.date)} (${rel(p.date)}). ${days(p.date)<200?"That may be too soon for many countries.":"That should cover the 6‑month rule."}</p>`:"")+(/japan/.test(l)?"<p>Rules change, so confirm visa and entry requirements on the official Japanese embassy site.</p>":"")}
+if(/not working|isn.t working|broken|stopped|won.t|not cooling|not turning|fix/.test(l)){const k=/wash/.test(l)?"washing":/fridge|refrig/.test(l)?"fridge":/\bac\b|air con/.test(l)?"ac":/wifi|wi-fi|internet|router/.test(l)?"wifi":null;const wr=find(l).filter(i=>i.type=="war")[0];return(k?tipHTML(k):"<b>General checklist</b>"+li(["Check power, plug and switch","Restart or reset the device","Look for error codes in the manual","Check for blocked filters, hoses or vents","Photograph the issue before calling support"]))+(wr?`<p>🧾 Your ${esc(wr.title)} is ${days(wr.date)>=0?"valid until "+fmt(wr.date)+", so call service for free":"out of warranty since "+fmt(wr.date)}.</p>`:"")}
+if(/spen|expens/.test(l)){const ly=/last month|previous/.test(l),d=new Date();if(ly)d.setMonth(d.getMonth()-1,1);const ym=iso(d).slice(0,7),e=S.items.filter(i=>i.type=="exp"&&i.date.startsWith(ym)),t=e.reduce((s,i)=>s+(+i.amount||0),0);return`You spent <b>${inr(t)}</b> ${ly?"last month":"this month"} across ${e.length} expense${e.length==1?"":"s"}.`+(e.length?li(e.map(i=>esc(i.title)+" "+inr(i.amount))):"")}
+if(/payments? (are )?due|due this week|upcoming (payments|bills)|bills?/.test(l)){const n=/month/.test(l)?30:7,u=S.items.filter(i=>i.amount&&i.type!="exp"&&i.date&&days(i.date)<=n).sort((a,b)=>days(a.date)-days(b.date));return u.length?`<b>${u.length} payment${u.length>1?"s":""} due in the next ${n} days</b> (${inr(u.reduce((s,i)=>s+(+i.amount||0),0))})`+li(u.map(i=>esc(i.title)+" – "+inr(i.amount)+", "+rel(i.date))):`Nothing is due in the next ${n} days.`}
+const r=find(l);
+if(/when|expire|expiry|renew|valid|how long/.test(l)){const d=r.filter(i=>i.date)[0];return d?`<b>${esc(d.title)}</b> ${days(d.date)<0?"expired":"expires"} on <b>${fmt(d.date)}</b> (${rel(d.date)}).${d.note?"<br>"+esc(d.note):""}`:"I couldn’t find a matching item with a date. Add it with + and I’ll track it."}
+if(r.length)return`<b>${r.length} item${r.length>1?"s":""} found</b>`+li(r.slice(0,8).map(i=>`${T[i.type][0]} ${esc(i.title)}${i.date&&i.type!="exp"?" – "+fmt(i.date):""}`));
+return"I couldn’t find that in your vault. Try asking about an expiry date, spending, payments due, a document, a broken appliance or travel."}
+
+/* ---------- actions ---------- */
+function persist(){save();render()}
+const byId=id=>S.items.find(i=>i.id==id);
+function advance(i){const d=new Date(i.date+"T00:00");if(i.rep=="monthly")d.setMonth(d.getMonth()+1);else d.setFullYear(d.getFullYear()+1);i.date=iso(d)}
+function doAsk(q){q=(q||$("#q").value).trim();if(!q)return;chat.push({r:"u",h:esc(q)},{r:"a",h:answer(q)});render()}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id;if(b.tagName=="INPUT"&&a!="tt")return;
+if(a=="setup")return doSetup();if(a=="unlock")return doUnlock();
+if(a=="go"){tab=id;render()}
+else if(a=="flt"){flt=id;render()}
+else if(a=="add")form();else if(a=="edit")form(byId(id));
+else if(a=="close"){if(e.target.closest(".sheet")&&!b.classList.contains("btn"))return;$("#sheet").innerHTML=""}
+else if(a=="saveitem"){const t=$("#f_title").value.trim();if(!t)return toast("Add a title");const o={type:$("#f_type").value,title:t,date:$("#f_date").value,amount:$("#f_amt").value,rep:$("#f_rep").value,person:$("#f_person").value||"Me",phone:$("#f_phone")?$("#f_phone").value:"",note:$("#f_note").value};if(id)Object.assign(byId(id),o,{sample:0});else S.items.push({id:uid(),...o});$("#sheet").innerHTML="";persist()}
+else if(a=="del"){S.items=S.items.filter(i=>i.id!=id);$("#sheet").innerHTML="";persist()}
+else if(a=="share"){const i=byId(id),tx=`${i.title}\n${i.date?"Date: "+fmt(i.date)+"\n":""}${i.amount?"Amount: "+inr(i.amount)+"\n":""}${i.note||""}`;try{if(navigator.share)await navigator.share({title:i.title,text:tx});else{await navigator.clipboard.writeText(tx);toast("Copied to share")}}catch(x){}}
+else if(a=="paid"){advance(byId(id));toast("Updated to next date");persist()}
+else if(a=="addtask")taskForm();
+else if(a=="savetask"){const t=$("#t_t").value.trim();if(!t)return toast("Add a task");S.tasks.push({id:uid(),t,time:$("#t_time").value,date:$("#t_date").value||TODAY});$("#sheet").innerHTML="";persist()}
+else if(a=="tt"){const t=S.tasks.find(x=>x.id==id);t.done=!t.done;persist()}
+else if(a=="td"){S.tasks=S.tasks.filter(x=>x.id!=id);persist()}
+else if(a=="q")doAsk(id);else if(a=="askgo")doAsk();
+else if(a=="tip"){const k=id=="washing"||TIPS[id]?id:"";chat=[{r:"a",h:tipHTML(k)}];tab="ask";render()}
+else if(a=="more")more();
+else if(a=="bkcopy"){const tx=JSON.stringify(S);try{await navigator.clipboard.writeText(tx);toast("Backup copied")}catch(x){$("#bk").value=tx;$("#bk").select();toast("Select and copy the text")}}
+else if(a=="bkrestore"){try{const o=JSON.parse($("#bk").value);if(!Array.isArray(o.items))throw 0;S={items:o.items,tasks:o.tasks||[]};$("#sheet").innerHTML="";persist();toast("Restored")}catch(x){toast("That isn’t a valid backup")}}
+else if(a=="clearsample"){S.items=S.items.filter(i=>!i.sample);S.tasks=S.tasks.filter(t=>t.date!=TODAY||!["Doctor appointment","Pick up groceries"].includes(t.t));$("#sheet").innerHTML="";persist()}
+else if(a=="lockn"){KEY=null;S={items:[],tasks:[]};$("#sheet").innerHTML="";lockUI(false)}
+else if(a=="wipe"){if(confirm("Erase all data on this phone? This can’t be undone.")){try{localStorage.removeItem("lv")}catch(x){}KEY=null;lockUI(true)}}});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"){if($("#pin"))$("#pin").nextElementSibling&&document.querySelector('[data-a="setup"],[data-a="unlock"]').click();else if($("#q"))doAsk()}});
+document.addEventListener("change",e=>{if(e.target.matches(".tk input"))e.target.click&&0});
+(function boot(){let has=false;try{has=!!localStorage.getItem("lv")}catch(e){}if(!window.crypto||!crypto.subtle){$("#app").innerHTML="<div class='lock'><h1>Secure context needed</h1><p class='sub'>Open this page over https in Chrome.</p></div>";return}lockUI(!has)})();
+</script>
+</body>
+</html>
