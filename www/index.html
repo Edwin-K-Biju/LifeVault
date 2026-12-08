@@ -2,69 +2,87 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08524D">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#F5FBF8">
 <link rel="manifest" href="manifest.webmanifest">
-<title>LifeVault · MyLife OS</title>
+<title>LifeVault</title>
 <style>
-:root{--bg:#F2F6F4;--card:#fff;--ink:#10222A;--mute:#5E7276;--line:#E1E9E6;--acc:#0B7A6E;--accT:#fff;--warn:#9A4A06;--warnbg:#FDEBD3;--bad:#B42318;--badbg:#FCE0DC;--ok:#1E7A46;--okbg:#DDF2E5;--sh:0 4px 16px rgba(16,34,42,.07);
+:root{--s:#F5FBF8;--c:#E9F1EE;--ch:#DEE6E3;--t:#171D1B;--m:#3F4946;--o:#BFC9C5;--p:#006A60;--op:#fff;--pc:#9EF2E3;--opc:#00201C;--sc:#CCE8E2;--e:#BA1A1A;--ec:#FFDAD6;--w:#7C5800;--wc:#FFDEA6;--g:#1B6B3A;--gc:#CDEFD6;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1719;--card:#152427;--ink:#E6F0EE;--mute:#92A9A8;--line:#233638;--acc:#4CC2B2;--accT:#06201D;--warn:#F0A860;--warnbg:#3A2A14;--bad:#FF8A7A;--badbg:#3E1C18;--ok:#7BD9A0;--okbg:#14301F;--sh:0 4px 16px rgba(0,0,0,.35);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0C1719;--card:#152427;--ink:#E6F0EE;--mute:#92A9A8;--line:#233638;--acc:#4CC2B2;--accT:#06201D;--warn:#F0A860;--warnbg:#3A2A14;--bad:#FF8A7A;--badbg:#3E1C18;--ok:#7BD9A0;--okbg:#14301F;--sh:0 4px 16px rgba(0,0,0,.35);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--s:#0E1513;--c:#1A211F;--ch:#252B2A;--t:#DEE4E1;--m:#BFC9C5;--o:#3F4946;--p:#82D5C8;--op:#003731;--pc:#005047;--opc:#9EF2E3;--sc:#334B47;--e:#FFB4AB;--ec:#93000A;--w:#F5BF48;--wc:#5B4300;--g:#8FD8A5;--gc:#0F3A1E;color-scheme:dark}}
+:root[data-theme="dark"]{--s:#0E1513;--c:#1A211F;--ch:#252B2A;--t:#DEE4E1;--m:#BFC9C5;--o:#3F4946;--p:#82D5C8;--op:#003731;--pc:#005047;--opc:#9EF2E3;--sc:#334B47;--e:#FFB4AB;--ec:#93000A;--w:#F5BF48;--wc:#5B4300;--g:#8FD8A5;--gc:#0F3A1E;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Inter",system-ui,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
-#app{max-width:520px;margin:0 auto;padding:16px 16px 110px}
-h1{font:700 26px/1.15 "Iowan Old Style",Georgia,serif;margin:6px 0 4px}
-h2{font-size:15px;font-weight:700;margin:24px 2px 10px}
-.sub{color:var(--mute);margin:0 0 12px}
-.hero{background:linear-gradient(150deg,#08524D,#0E8A7C 70%,#2BB59A);color:#fff;margin:-16px -16px 14px;padding:26px 22px 24px;border-radius:0 0 30px 30px;box-shadow:var(--sh)}
-.hero small{opacity:.8;font-weight:600}.hero h1{color:#fff;font-size:30px;margin:4px 0 6px}.hero p{margin:0;opacity:.92;font-weight:500}
-.card{background:var(--card);border-radius:20px;padding:4px 16px;box-shadow:var(--sh)}
-.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.row:last-child{border-bottom:0}.row:active{opacity:.6}
-.ic{font-size:20px;width:40px;height:40px;border-radius:13px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none}
-.grow{flex:1;min-width:0}
-.t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.m{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--okbg);color:var(--ok);white-space:nowrap;flex:none}
-.chip.w{background:var(--warnbg);color:var(--warn)}.chip.b{background:var(--badbg);color:var(--bad)}.chip.n{background:var(--bg);color:var(--mute)}
-.alert{background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:center;cursor:pointer;box-shadow:var(--sh);border-left:5px solid var(--warn)}
-.alert.b{border-left-color:var(--bad)}
-.tabs{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(10px + env(safe-area-inset-bottom,0px));z-index:5;pointer-events:none}
-.tabs div{display:flex;max-width:496px;margin:auto;background:var(--card);border-radius:24px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:6px;pointer-events:auto}
-.tabs button{flex:1;background:0;border:0;color:var(--mute);padding:7px 0;border-radius:18px;font:600 11px system-ui;display:flex;flex-direction:column;align-items:center;gap:1px}
-.tabs button span{font-size:20px}.tabs button.on{color:var(--acc);background:var(--bg)}
-.fab{position:fixed;right:20px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:20px;border:0;background:var(--acc);color:var(--accT);font-size:30px;box-shadow:0 8px 22px rgba(11,122,110,.45);z-index:6}
-button,input,select,textarea{font:inherit;color:inherit}
-.btn{background:var(--acc);color:var(--accT);border:0;border-radius:14px;padding:12px 18px;font-weight:700}
-.btn.o{background:var(--bg);border:0;color:var(--ink)}.btn.d{background:var(--badbg);color:var(--bad)}
-.btn.s{padding:7px 12px;font-size:13px;border-radius:10px}
-input,select,textarea{width:100%;background:var(--bg);border:1.5px solid transparent;border-radius:12px;padding:12px;margin:4px 0 10px;outline:0}
-input:focus,select:focus,textarea:focus{border-color:var(--acc)}
-label{font-size:13px;color:var(--mute);font-weight:600}
-.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--card);width:100%;max-width:520px;max-height:92%;overflow:auto;border-radius:26px 26px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px))}
-.sheet h3{margin:0 0 12px;font:700 21px "Iowan Old Style",Georgia,serif}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 10px;margin:0 -16px;scrollbar-width:none}
-.chips button{flex:none;border:0;background:var(--card);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;box-shadow:var(--sh)}
-.chips button.on{background:var(--acc);color:var(--accT)}
-.bub{padding:11px 14px;border-radius:18px;margin:8px 0;max-width:92%}
-.bub.u{background:var(--acc);color:var(--accT);margin-left:auto;border-bottom-right-radius:6px}.bub.a{background:var(--card);box-shadow:var(--sh);border-bottom-left-radius:6px}
-.bub ul{margin:6px 0 0;padding-left:18px}
-.askbar{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:8px 16px;z-index:4}
-.askbar div{max-width:520px;margin:auto;display:flex;gap:8px}.askbar input{margin:0;box-shadow:var(--sh);background:var(--card)}
-.lock{max-width:340px;margin:12vh auto 0;text-align:center}
-.big{font-size:52px}
-.kpi{display:flex;gap:10px}.kpi div{flex:1;background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--sh)}
-.kpi b{display:block;font:700 22px Georgia,serif}.kpi small{color:var(--mute)}
-.tk{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.tk:last-child{border:0}
-.tk input{width:22px;height:22px;margin:0;accent-color:var(--acc)}.done{text-decoration:line-through;color:var(--mute)}
-.x{background:0;border:0;color:var(--mute);font-size:20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--s);color:var(--t);font:15px/1.4 Roboto,system-ui,sans-serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--s);z-index:25}
+input,textarea{user-select:text;-webkit-user-select:text}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+.bar{display:flex;align-items:center;gap:6px;padding:12px 12px 8px 20px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--s);z-index:3}
+.bt{font-size:22px;font-weight:500}.bs{font-size:13px;color:var(--m)}.grow{flex:1;min-width:0}
+.ib{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--m)}
+.ib:active,.row:active,.hr:active{background:rgba(127,127,127,.18)}
+.av{width:38px;height:38px;border-radius:50%;color:#fff;font-weight:600;font-size:16px;flex:none}
+.av.big{width:56px;height:56px;font-size:24px;display:flex;align-items:center;justify-content:center}
+main{padding:0 16px 150px}
+h2{font-size:14px;font-weight:600;color:var(--m);margin:22px 4px 8px}
+.card{background:var(--c);border-radius:22px;overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;padding:12px 16px}
+.lead{width:42px;height:42px;border-radius:50%;background:var(--ch);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;color:var(--m)}
+.t{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m,.m2{font-size:13px;color:var(--m);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{padding:20px;text-align:center;color:var(--m)}
+.chip{font-size:12px;font-weight:500;padding:4px 10px;border-radius:8px;background:var(--gc);color:var(--g);white-space:nowrap;flex:none}
+.chip.w{background:var(--wc);color:var(--w)}.chip.b{background:var(--ec);color:var(--e)}.chip.n{background:var(--ch);color:var(--m)}
+.hero{background:var(--pc);color:var(--opc);border-radius:28px;padding:18px 8px 10px}
+.hh{display:flex;justify-content:space-between;align-items:center;padding:0 14px 8px;font-weight:500}.hh b{font-size:40px;font-weight:400}
+.hr{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:16px}.hi{font-size:22px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center}
+.hero .m2{color:inherit;opacity:.75}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qa button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--t)}
+.qa i{width:100%;height:56px;border-radius:18px;background:var(--sc);display:flex;align-items:center;justify-content:center;color:var(--opc)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--c);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0 14px;font-size:12px;font-weight:500;color:var(--m)}
+.nav i{width:64px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.nav .on{color:var(--t)}.nav .on i{background:var(--pc);color:var(--opc)}
+.fab{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));height:56px;padding:0 20px 0 16px;border-radius:18px;background:var(--pc);color:var(--opc);display:flex;align-items:center;gap:10px;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:4}
+.page{position:fixed;inset:0;background:var(--s);z-index:20;overflow:auto;padding-top:env(safe-area-inset-top,0px)}
+.pg{padding:8px 16px 60px}
+.tb{color:var(--p);font-weight:600;padding:10px 16px;border-radius:20px}
+.tf{margin:0 0 14px}.tf label{display:block;font-size:12px;font-weight:500;color:var(--m);margin:0 0 4px 4px}
+.tf input,.tf textarea{width:100%;background:var(--c);border:0;border-bottom:2px solid var(--o);border-radius:12px 12px 0 0;padding:14px;outline:0}
+.tf input:focus,.tf textarea:focus{border-bottom-color:var(--p)}
+.fcs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;flex-wrap:nowrap}
+.fcs.wrap{flex-wrap:wrap}
+.fc{flex:none;border:1px solid var(--o);border-radius:10px;padding:7px 13px;font-size:13px;font-weight:500;color:var(--m)}
+.fc.on{background:var(--sc);color:var(--t);border-color:transparent}
+.btn{background:var(--p);color:var(--op);border-radius:24px;padding:13px 24px;font-weight:500;width:100%}
+.btn.t2{background:var(--sc);color:var(--t)}.btn.d{background:var(--ec);color:var(--e)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--s);width:100%;max-width:560px;max-height:88%;overflow:auto;border-radius:28px 28px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet::before{content:"";display:block;width:32px;height:4px;border-radius:2px;background:var(--o);margin:0 auto 14px}
+.ph{display:flex;gap:14px;align-items:center;padding:4px 8px 14px}
+.sn{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--t);color:var(--s);padding:14px 16px;border-radius:10px;z-index:40}
+.ck{width:26px;height:26px;border:2px solid var(--o);border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:var(--op)}
+.ck.on{background:var(--p);border-color:var(--p)}.ck svg{width:18px;height:18px}
+.dn{text-decoration:line-through;opacity:.55}
+.kpi{display:flex;gap:10px}.kpi div{flex:1;background:var(--c);border-radius:20px;padding:16px}.kpi b{display:block;font-size:24px;font-weight:500}.kpi small{color:var(--m)}
+.sb{display:flex;align-items:center;gap:10px;background:var(--c);border-radius:28px;padding:0 16px;margin:4px 0 10px;color:var(--m)}.sb input{flex:1;background:none;border:0;padding:14px 0;outline:0}
+.bub{padding:11px 15px;border-radius:20px;margin:8px 0;max-width:90%;user-select:text}.bub.u{background:var(--p);color:var(--op);margin-left:auto;border-bottom-right-radius:6px}.bub.a{background:var(--c);border-bottom-left-radius:6px}.bub ul{margin:6px 0 0;padding-left:18px}
+.askbar{position:fixed;left:0;right:0;bottom:calc(80px + env(safe-area-inset-bottom,0px));padding:8px 16px;background:var(--s);z-index:4;display:flex;gap:8px;align-items:center}
+.askbar input{flex:1;background:var(--c);border:0;border-radius:28px;padding:14px 18px;outline:0}
+.send{width:48px;height:48px;border-radius:50%;background:var(--p);color:var(--op);display:flex;align-items:center;justify-content:center;flex:none}
+.auth{max-width:380px;margin:0 auto;padding:9vh 24px 24px;text-align:center}
+.logo{width:84px;height:84px;border-radius:28px;background:var(--pc);color:var(--opc);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}.logo svg{width:40px;height:40px}
+.auth h1{font-size:28px;font-weight:500;margin:0 0 6px}.auth p{color:var(--m);margin:0 0 22px}.auth .fine{font-size:12px;margin-top:14px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pick button{background:var(--c);border-radius:24px;padding:20px 8px;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:500}
+.dots{display:flex;gap:16px;justify-content:center;margin:6px 0 24px}.dots span{width:16px;height:16px;border-radius:50%;border:2px solid var(--o)}.dots .f{background:var(--p);border-color:var(--p)}
+.kp{display:grid;grid-template-columns:repeat(3,72px);gap:14px 22px;justify-content:center}.kp button{height:72px;border-radius:50%;background:var(--c);font-size:26px}.kp button:active{background:var(--sc)}
+.err{color:var(--e);min-height:22px;margin:-10px 0 10px}
 </style>
 </head>
 <body>
-<div id="app"></div><div id="sheet"></div>
+<div id="app"></div><div id="ov"></div><div id="bs"></div><div id="sn"></div>
 <script>
 const T={doc:["📄","Document"],id:["🪪","ID / Passport"],ins:["🛡️","Insurance"],veh:["🚗","Vehicle"],war:["🧾","Warranty"],sub:["💳","Subscription"],med:["🩺","Medical"],acc:["🔑","Account info"],con:["☎️","Emergency contact"],exp:["🧮","Expense"]};
 const NOALERT=["exp","con","acc"];
@@ -81,71 +99,6 @@ const fmt=d=>new Date(d+"T00:00").toLocaleDateString("en-IN",{day:"numeric",mont
 function due(d){const n=days(d);if(n<0)return["Overdue "+(-n)+"d","b"];if(n==0)return["Today","b"];if(n==1)return["Tomorrow","w"];if(n<=30)return["In "+n+" days",n<=14?"w":"w"];if(n<=60)return["In "+n+" days","n"];return["In "+Math.round(n/30)+" months","n"]}
 function rel(d){const n=days(d);if(n<0)return Math.abs(n)+" days ago";if(n==0)return"today";if(n==1)return"tomorrow";if(n<60)return"in "+n+" days";return"in "+Math.round(n/30)+" months"}
 
-/* ---------- encrypted local storage (AES-GCM, key from PIN) ---------- */
-const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
-const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function mkKey(pin,salt){const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:150000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
-async function save(){try{const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},KEY,new TextEncoder().encode(JSON.stringify(S)));localStorage.setItem("lv",JSON.stringify({s:b64(SALT),i:b64(iv),d:b64(ct)}));remind()}catch(e){toast("Could not save on this device")}}
-async function load(pin){const o=JSON.parse(localStorage.getItem("lv"));SALT=unb(o.s);KEY=await mkKey(pin,SALT);const p=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb(o.i)},KEY,unb(o.d));S=JSON.parse(new TextDecoder().decode(p))}
-async function remind(){try{const LN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;if(!LN||!S.items)return;const p=await LN.requestPermissions();if(p.display!=="granted")return;const pe=await LN.getPending();if(pe.notifications.length)await LN.cancel(pe);const n=[];let k=1;S.items.forEach(i=>{if(!i.date||NOALERT.includes(i.type))return;[7,0].forEach(b=>{const d=new Date(i.date+"T09:00:00");d.setDate(d.getDate()-b);if(d>new Date())n.push({id:k++,title:T[i.type][1]+(b?" due in 7 days":" due today"),body:i.title,schedule:{at:d,allowWhileIdle:true}})})});if(n.length)await LN.schedule({notifications:n.slice(0,60)})}catch(e){}}
-function toast(m){const t=document.createElement("div");t.textContent=m;t.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:130px;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;z-index:30";document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
-
-/* ---------- lock screen ---------- */
-function lockUI(setup,err){$("#app").innerHTML=`<div class="lock"><div class="big">🔐</div><h1>${setup?"Create your vault PIN":"Unlock LifeVault"}</h1>
-<p class="sub">${setup?"Your data is encrypted on this phone with this PIN. There is no server, so a forgotten PIN can’t be reset. Keep a backup.":"Enter your PIN to open your vault."}</p>
-<input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="4–8 digit PIN" style="text-align:center;font-size:22px;letter-spacing:6px">
-<p style="color:var(--bad);min-height:20px;margin:0 0 8px">${err||""}</p><button class="btn" style="width:100%" data-a="${setup?"setup":"unlock"}">${setup?"Create vault":"Unlock"}</button></div>`}
-async function doSetup(){const p=$("#pin").value;if(!/^\d{4,8}$/.test(p))return lockUI(true,"Use 4 to 8 digits.");SALT=crypto.getRandomValues(new Uint8Array(16));KEY=await mkKey(p,SALT);S=sample();await save();render()}
-async function doUnlock(){try{await load($("#pin").value);render()}catch(e){lockUI(false,"Wrong PIN. Try again.")}}
-function sample(){const I=(type,title,date,o={})=>({id:uid(),type,title,date,person:"Me",sample:1,...o});return{tasks:[{id:uid(),t:"Doctor appointment",time:"10:00",date:TODAY},{id:uid(),t:"Pick up groceries",time:"18:30",date:TODAY}],items:[
-I("id","Passport",dd(240),{note:"No. Z1234567 · issued Chennai"}),I("ins","Car insurance – Honda City",dd(35),{amount:14500,rep:"yearly",note:"Policy HC-88231 · ICICI Lombard"}),
-I("veh","Car service – Honda City",dd(12),{note:"Next service at 45,000 km"}),I("sub","Netflix",dd(1),{amount:649,rep:"monthly"}),I("sub","Spotify",dd(9),{amount:119,rep:"monthly"}),
-I("war","Washing machine warranty (LG)",dd(120),{note:"Invoice in Gmail, serial 77A21"}),I("ins","Health insurance – Family floater",dd(75),{amount:22000,rep:"yearly",person:"Family"}),
-I("med","Blood test report",dd(-20),{note:"HbA1c normal"}),I("acc","Bank – primary account",TODAY,{note:"SBI · IFSC SBIN0000XXX (no passwords here)"}),
-I("con","Priya (Spouse)","",{phone:"9876543210"}),I("con","Dr. Ravi (Family doctor)","",{phone:"9123456780"}),
-I("exp","Groceries",dd(-35),{amount:3200}),I("exp","Fuel",dd(-33),{amount:2400}),I("exp","Electricity bill",dd(-4),{amount:1850}),I("exp","Groceries",dd(-2),{amount:2100})]}}
-
-/* ---------- views ---------- */
-const attn=()=>S.items.filter(i=>i.date&&!NOALERT.includes(i.type)&&days(i.date)<=60).sort((a,b)=>days(a.date)-days(b.date));
-function rowHTML(i){const d=i.date&&i.type!="exp"&&i.type!="acc"?due(i.date):null;return`<div class="row" data-a="edit" data-id="${i.id}"><div class="ic">${T[i.type][0]}</div><div class="grow"><div class="t">${esc(i.title)}</div><div class="m">${esc([T[i.type][1],i.person&&i.person!="Me"?i.person:"",i.amount?inr(i.amount):"",i.phone||""].filter(Boolean).join(" · "))}</div></div>${d?`<span class="chip ${d[1]}">${d[0]}</span>`:i.type=="exp"?`<span class="chip n">${fmt(i.date).slice(0,6)}</span>`:""}</div>`}
-function home(){const a=attn(),h=new Date().getHours(),g=h<12?"Good morning":h<17?"Good afternoon":"Good evening";const tk=S.tasks.filter(t=>t.date==TODAY).sort((x,y)=>(x.time||"").localeCompare(y.time||""));
-return`<div class="hero"><small>${new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}</small><h1>${g} 👋</h1><p>${a.length?`${a.length} thing${a.length>1?"s":""} need your attention`:"All clear. Nothing needs attention."}</p></div>
-${a.slice(0,5).map(i=>{const d=due(i.date);return`<div class="alert ${d[1]=="b"?"b":""}" data-a="edit" data-id="${i.id}"><div class="ic">${T[i.type][0]}</div><div class="grow"><div class="t">${esc(i.title)}</div><div class="m">${days(i.date)<0?"Expired":"Due"} ${rel(i.date)} · ${fmt(i.date)}</div></div></div>`}).join("")}
-<h2>Today</h2><div class="card">${tk.map(t=>`<div class="tk"><input type="checkbox" ${t.done?"checked":""} data-a="tt" data-id="${t.id}"><div class="grow ${t.done?"done":""}">${t.time?`<b>${t.time}</b> `:""}${esc(t.t)}</div><button class="x" data-a="td" data-id="${t.id}">×</button></div>`).join("")||`<div class="m" style="padding:12px 0">Nothing planned today.</div>`}<div style="padding:8px 0"><button class="btn o s" data-a="addtask">+ Add task</button></div></div>
-<h2>Your life, organised</h2><div class="kpi" style="flex-wrap:wrap">${[["📄","Docs","vault"],["💰","Money","money"],["🚗","Vehicle","veh"],["👨‍👩‍👧","Family","family"],["🧠","Learn","learn"],["🤖","Ask MyLife","ask"]].map(x=>`<div style="flex:1 1 28%;text-align:center;cursor:pointer" data-a="go" data-id="${x[2]}"><span style="font-size:26px">${x[0]}</span><small style="display:block">${x[1]}</small></div>`).join("")}</div>`}
-function vault(){const list=S.items.filter(i=>i.type!="exp"&&(flt=="all"||i.type==flt));return`<h1>Vault</h1><p class="sub">${S.items.filter(i=>i.type!="exp").length} items, encrypted on this phone</p>
-<div class="chips"><button class="${flt=="all"?"on":""}" data-a="flt" data-id="all">All</button>${Object.keys(T).filter(k=>k!="exp").map(k=>`<button class="${flt==k?"on":""}" data-a="flt" data-id="${k}">${T[k][0]} ${T[k][1]}</button>`).join("")}</div>
-<div class="card">${list.map(rowHTML).join("")||`<div class="m" style="padding:14px 0">Nothing here yet. Tap + to add.</div>`}</div>`}
-function monthly(i){return i.rep=="monthly"?+i.amount||0:i.rep=="yearly"?(+i.amount||0)/12:0}
-function money(){const ym=TODAY.slice(0,7),ex=S.items.filter(i=>i.type=="exp").sort((a,b)=>b.date.localeCompare(a.date)),spent=ex.filter(i=>i.date.startsWith(ym)).reduce((s,i)=>s+(+i.amount||0),0),subs=S.items.filter(i=>i.type=="sub"),up=S.items.filter(i=>i.amount&&i.type!="exp"&&i.date&&days(i.date)<=30).sort((a,b)=>days(a.date)-days(b.date));
-return`<h1>Money</h1><div class="kpi"><div><small>Spent this month</small><b>${inr(spent)}</b></div><div><small>Subscriptions / month</small><b>${inr(subs.reduce((s,i)=>s+monthly(i),0))}</b></div></div>
-<h2>Payments due in 30 days</h2><div class="card">${up.map(i=>rowHTML(i).replace("</div></div>"+(i.type?"":""),"</div></div>")+(i.rep?`<div style="padding:0 0 10px 44px"><button class="btn o s" data-a="paid" data-id="${i.id}">Mark paid / renewed</button></div>`:"")).join("")||`<div class="m" style="padding:12px 0">No payments due soon.</div>`}</div>
-<h2>Subscriptions</h2><div class="card">${subs.map(rowHTML).join("")||`<div class="m" style="padding:12px 0">No subscriptions yet.</div>`}</div>
-<h2>Expenses</h2><div class="card">${ex.slice(0,12).map(rowHTML).join("")||`<div class="m" style="padding:12px 0">Log an expense with +.</div>`}</div>`}
-function family(){const people={};S.items.filter(i=>i.type!="exp"&&i.type!="con").forEach(i=>(people[i.person||"Me"]=people[i.person||"Me"]||[]).push(i));const cons=S.items.filter(i=>i.type=="con");
-return`<h1>Family</h1><p class="sub">Emergency contacts and who each document belongs to</p><h2>Emergency contacts</h2><div class="card">${cons.map(c=>`<div class="row" data-a="edit" data-id="${c.id}"><div class="ic">☎️</div><div class="grow"><div class="t">${esc(c.title)}</div><div class="m">${esc(c.phone||"")}</div></div>${c.phone?`<a class="btn s" href="tel:${esc(c.phone)}" onclick="event.stopPropagation()" style="text-decoration:none">Call</a>`:""}</div>`).join("")||`<div class="m" style="padding:12px 0">Add a contact with +.</div>`}</div>
-${Object.keys(people).map(p=>`<h2>${esc(p)}</h2><div class="card">${people[p].map(rowHTML).join("")}</div>`).join("")}<p class="sub" style="margin-top:14px">Open any item and tap Share to send a summary to family on WhatsApp or SMS.</p>`}
-function learn(){return`<h1>Learn</h1><p class="sub">Quick checklists that work offline</p><div class="card">${Object.entries(TIPS).map(([k,v])=>`<div class="row" data-a="tip" data-id="${k}"><div class="ic">${v[0]}</div><div class="grow t">${v[1]}</div></div>`).join("")}</div>`}
-function askV(){return`<h1>Ask MyLife</h1><p class="sub">Answers come from your vault, on this phone.</p>${chat.length?chat.map(m=>`<div class="bub ${m.r}">${m.h}</div>`).join(""):`<div class="chips" style="flex-wrap:wrap;margin:0;padding:0">${["When does my car insurance expire?","How much did I spend last month?","Show me all documents related to my car","What payments are due this week?","My washing machine isn’t working","What do I need before travelling to Japan?"].map(q=>`<button data-a="q" data-id="${esc(q)}">${esc(q)}</button>`).join("")}</div>`}<div style="height:70px"></div><div class="askbar"><div><input id="q" placeholder="Ask about your life…" enterkeyhint="send"><button class="btn" data-a="askgo">Ask</button></div></div>`}
-function render(){const v={home,vault,money,family,learn,ask:askV}[tab]();$("#app").innerHTML=v+`<div class="tabs"><div>${[["home","🏠","Home"],["vault","📄","Vault"],["money","💰","Money"],["family","👨‍👩‍👧","Family"],["ask","🤖","Ask"]].map(t=>`<button class="${tab==t[0]?"on":""}" data-a="go" data-id="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join("")}</div></div>`+(tab!="ask"?`<button class="fab" data-a="add" aria-label="Add">+</button><div style="text-align:center;margin-top:24px"><button class="btn o s" data-a="more">Settings & backup</button></div>`:"");window.scrollTo(0,tab=="ask"?document.body.scrollHeight:0)}
-
-/* ---------- sheets / forms ---------- */
-function sheet(h){$("#sheet").innerHTML=`<div class="sheetbg" data-a="close"><div class="sheet" onclick="event.stopPropagation()">${h}</div></div>`}
-function form(it){const n=!it;it=it||{type:tab=="money"?"exp":flt!="all"?flt:"doc",person:"Me",date:""};return sheet(`<h3>${n?"Add to vault":"Edit item"}</h3>
-<label>Type</label><select id="f_type" onchange="document.getElementById('f_ph').style.display=this.value=='con'?'block':'none'">${Object.keys(T).map(k=>`<option value="${k}" ${it.type==k?"selected":""}>${T[k][0]} ${T[k][1]}</option>`).join("")}</select>
-<label>Title</label><input id="f_title" value="${esc(it.title)}" placeholder="e.g. Car insurance – Honda City">
-<label>Expiry, due or payment date</label><input id="f_date" type="date" value="${it.date||""}">
-<label>Amount (₹)</label><input id="f_amt" type="number" inputmode="decimal" value="${it.amount||""}">
-<label>Repeats</label><select id="f_rep">${[["","Does not repeat"],["monthly","Monthly"],["yearly","Yearly"]].map(o=>`<option value="${o[0]}" ${(it.rep||"")==o[0]?"selected":""}>${o[1]}</option>`).join("")}</select>
-<label>For whom</label><input id="f_person" value="${esc(it.person||"Me")}" placeholder="Me, Spouse, Dad…">
-<div id="f_ph" style="display:${it.type=="con"?"block":"none"}"><label>Phone</label><input id="f_phone" inputmode="tel" value="${esc(it.phone||"")}"></div>
-<label>Notes (policy no., where the paper copy is…)</label><textarea id="f_note" rows="3">${esc(it.note||"")}</textarea>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="saveitem" data-id="${it.id||""}">Save</button>${n?"":`<button class="btn o" data-a="share" data-id="${it.id}">Share</button><button class="btn d" data-a="del" data-id="${it.id}">Delete</button>`}<button class="btn o" data-a="close">Cancel</button></div>`)}
-function taskForm(){sheet(`<h3>Add task</h3><label>What</label><input id="t_t"><label>Time</label><input id="t_time" type="time"><label>Date</label><input id="t_date" type="date" value="${TODAY}"><button class="btn" data-a="savetask">Save</button>`)}
-function more(){sheet(`<h3>Settings & backup</h3><p class="sub">Everything lives on this phone, encrypted. Copy a backup and keep it in your own email, Drive or notes.</p>
-<textarea id="bk" rows="5" placeholder="Paste a backup here to restore"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="bkcopy">Copy backup</button><button class="btn o" data-a="bkrestore">Restore from pasted</button></div>
-<div style="height:14px"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn o" data-a="clearsample">Remove sample data</button><button class="btn o" data-a="lockn">Lock now</button><button class="btn d" data-a="wipe">Erase everything</button></div>
-<p class="sub" style="margin-top:14px">Install on Android: open this page in Chrome, tap ⋮ then Add to Home screen.</p>`)}
 
 /* ---------- Ask MyLife (on-device) ---------- */
 const TIPS={washing:["🧺","Washing machine not working","Check the socket and that the door or lid is fully shut|Open the water tap and straighten the inlet hose|Clean the drain filter and check the drain hose|Don’t overload the drum, and spread clothes evenly if it won’t spin|Switch off for a minute, then restart|Still stuck? Note the error code and call service while under warranty"],
@@ -155,49 +108,145 @@ wifi:["📶","Wi‑Fi or internet down","Restart the router: off for 30 seconds,
 travel:["✈️","Before international travel","Passport valid 6+ months after you return|Visa or e‑visa for your passport (check the embassy website)|Travel and health insurance|Forex or an international card|Flights, hotel and return ticket copies offline|Vaccination or health rules for the country|Emergency contacts and copies of documents in this vault"]};
 const STOP=new Set("when does what the are all show documents document related expire expires expiry renew date have for and how much this that with about please tell list files file due was were did last month week from you your can".split(" "));
 const SYN={car:"vehicle",bike:"vehicle",auto:"vehicle",health:"medical",doctor:"medical",hospital:"medical",phone:"contact",id:"passport",visa:"passport"};
-function find(l){const w=l.replace(/[^a-z0-9 ]/g," ").split(/\s+/).map(x=>x.replace(/s$/,"")).filter(x=>x.length>2&&!STOP.has(x));if(!w.length)return[];return S.items.map(i=>{const tx=(i.title+" "+T[i.type][1]+" "+(i.note||"")+" "+(i.person||"")).toLowerCase();return{i,s:w.filter(x=>tx.includes(x)||(SYN[x]&&tx.includes(SYN[x]))).length}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||(a.i.date||"9").localeCompare(b.i.date||"9")).map(x=>x.i)}
+function find(l){const w=l.replace(/[^a-z0-9 ]/g," ").split(/\s+/).map(x=>x.replace(/s$/,"")).filter(x=>x.length>2&&!STOP.has(x));if(!w.length)return[];return vi().map(i=>{const tx=(i.title+" "+T[i.type][1]+" "+(i.note||"")+" "+(i.person||"")).toLowerCase();return{i,s:w.filter(x=>tx.includes(x)||(SYN[x]&&tx.includes(SYN[x]))).length}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||(a.i.date||"9").localeCompare(b.i.date||"9")).map(x=>x.i)}
 const li=a=>"<ul>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
 const tipHTML=k=>{const v=TIPS[k];return`<b>${v[1]}</b>`+li(v[2].split("|"))};
 function answer(q){const l=q.toLowerCase();
-if(/japan|travel|trip|abroad|overseas|visa/.test(l)){const p=S.items.find(i=>i.type=="id"&&/passport/i.test(i.title)&&i.date);return`<b>Before you travel${/japan/.test(l)?" to Japan":""}</b>`+li(TIPS.travel[2].split("|"))+(p?`<p>Your passport expires ${fmt(p.date)} (${rel(p.date)}). ${days(p.date)<200?"That may be too soon for many countries.":"That should cover the 6‑month rule."}</p>`:"")+(/japan/.test(l)?"<p>Rules change, so confirm visa and entry requirements on the official Japanese embassy site.</p>":"")}
+if(/japan|travel|trip|abroad|overseas|visa/.test(l)){const p=vi().find(i=>i.type=="id"&&/passport/i.test(i.title)&&i.date);return`<b>Before you travel${/japan/.test(l)?" to Japan":""}</b>`+li(TIPS.travel[2].split("|"))+(p?`<p>Your passport expires ${fmt(p.date)} (${rel(p.date)}). ${days(p.date)<200?"That may be too soon for many countries.":"That should cover the 6‑month rule."}</p>`:"")+(/japan/.test(l)?"<p>Rules change, so confirm visa and entry requirements on the official Japanese embassy site.</p>":"")}
 if(/not working|isn.t working|broken|stopped|won.t|not cooling|not turning|fix/.test(l)){const k=/wash/.test(l)?"washing":/fridge|refrig/.test(l)?"fridge":/\bac\b|air con/.test(l)?"ac":/wifi|wi-fi|internet|router/.test(l)?"wifi":null;const wr=find(l).filter(i=>i.type=="war")[0];return(k?tipHTML(k):"<b>General checklist</b>"+li(["Check power, plug and switch","Restart or reset the device","Look for error codes in the manual","Check for blocked filters, hoses or vents","Photograph the issue before calling support"]))+(wr?`<p>🧾 Your ${esc(wr.title)} is ${days(wr.date)>=0?"valid until "+fmt(wr.date)+", so call service for free":"out of warranty since "+fmt(wr.date)}.</p>`:"")}
-if(/spen|expens/.test(l)){const ly=/last month|previous/.test(l),d=new Date();if(ly)d.setMonth(d.getMonth()-1,1);const ym=iso(d).slice(0,7),e=S.items.filter(i=>i.type=="exp"&&i.date.startsWith(ym)),t=e.reduce((s,i)=>s+(+i.amount||0),0);return`You spent <b>${inr(t)}</b> ${ly?"last month":"this month"} across ${e.length} expense${e.length==1?"":"s"}.`+(e.length?li(e.map(i=>esc(i.title)+" "+inr(i.amount))):"")}
-if(/payments? (are )?due|due this week|upcoming (payments|bills)|bills?/.test(l)){const n=/month/.test(l)?30:7,u=S.items.filter(i=>i.amount&&i.type!="exp"&&i.date&&days(i.date)<=n).sort((a,b)=>days(a.date)-days(b.date));return u.length?`<b>${u.length} payment${u.length>1?"s":""} due in the next ${n} days</b> (${inr(u.reduce((s,i)=>s+(+i.amount||0),0))})`+li(u.map(i=>esc(i.title)+" – "+inr(i.amount)+", "+rel(i.date))):`Nothing is due in the next ${n} days.`}
+if(/spen|expens/.test(l)){const ly=/last month|previous/.test(l),d=new Date();if(ly)d.setMonth(d.getMonth()-1,1);const ym=iso(d).slice(0,7),e=vi().filter(i=>i.type=="exp"&&i.date.startsWith(ym)),t=e.reduce((s,i)=>s+(+i.amount||0),0);return`You spent <b>${inr(t)}</b> ${ly?"last month":"this month"} across ${e.length} expense${e.length==1?"":"s"}.`+(e.length?li(e.map(i=>esc(i.title)+" "+inr(i.amount))):"")}
+if(/payments? (are )?due|due this week|upcoming (payments|bills)|bills?/.test(l)){const n=/month/.test(l)?30:7,u=vi().filter(i=>i.amount&&i.type!="exp"&&i.date&&days(i.date)<=n).sort((a,b)=>days(a.date)-days(b.date));return u.length?`<b>${u.length} payment${u.length>1?"s":""} due in the next ${n} days</b> (${inr(u.reduce((s,i)=>s+(+i.amount||0),0))})`+li(u.map(i=>esc(i.title)+" – "+inr(i.amount)+", "+rel(i.date))):`Nothing is due in the next ${n} days.`}
 const r=find(l);
 if(/when|expire|expiry|renew|valid|how long/.test(l)){const d=r.filter(i=>i.date)[0];return d?`<b>${esc(d.title)}</b> ${days(d.date)<0?"expired":"expires"} on <b>${fmt(d.date)}</b> (${rel(d.date)}).${d.note?"<br>"+esc(d.note):""}`:"I couldn’t find a matching item with a date. Add it with + and I’ll track it."}
 if(r.length)return`<b>${r.length} item${r.length>1?"s":""} found</b>`+li(r.slice(0,8).map(i=>`${T[i.type][0]} ${esc(i.title)}${i.date&&i.type!="exp"?" – "+fmt(i.date):""}`));
 return"I couldn’t find that in your vault. Try asking about an expiry date, spending, payments due, a document, a broken appliance or travel."}
 
+
+const P={home:"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z",folder:"M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z",wallet:"M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z",people:"M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z",chat:"M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z",add:"M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z",close:"M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z",bell:"M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z",send:"M2.01 21L23 12 2.01 3 2 10l15 2-15 2z",check:"M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z",del:"M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z",share:"M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z",lock:"M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z",phone:"M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z",search:"M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"};
+const ic=n=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="${P[n]}"/></svg>`;
+let V=null,ME=null,DK=null,DKRAW=null,view="home",SQ="",A={mode:"welcome",p:"",first:"",name:"",err:"",m:null},snt,away=0;
+const COLORS=["#006A60","#8B4FA8","#B3541E","#1F6FB2","#A8325A","#5B7F1E"];
+const REP={daily:"Daily",weekly:"Weekly",monthly:"Monthly",yearly:"Yearly"};
+const v=id=>{const e=$("#"+id);return e?e.value:""};
+
+/* ---------- crypto: one data key; each member's PIN unwraps it ---------- */
+const b64=u=>{const a=new Uint8Array(u);let s="";for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)};
+const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function pk(pin,salt){const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:120000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function wrap(pin){const s=crypto.getRandomValues(new Uint8Array(16)),i=crypto.getRandomValues(new Uint8Array(12)),k=await pk(pin,s);return{s:b64(s),i:b64(i),d:b64(await crypto.subtle.encrypt({name:"AES-GCM",iv:i},k,DKRAW))}}
+async function unwrap(m,pin){const k=await pk(pin,unb(m.w.s));DKRAW=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb(m.w.i)},k,unb(m.w.d)));DK=await crypto.subtle.importKey("raw",DKRAW,"AES-GCM",false,["encrypt","decrypt"])}
+async function persist(){try{const i=crypto.getRandomValues(new Uint8Array(12));V.d={i:b64(i),d:b64(await crypto.subtle.encrypt({name:"AES-GCM",iv:i},DK,new TextEncoder().encode(JSON.stringify(S))))};localStorage.setItem("lv2",JSON.stringify(V))}catch(e){snack("Could not save on this device")}remind()}
+async function openData(){S=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb(V.d.i)},DK,unb(V.d.d))));S.items=S.items||[];S.rem=S.rem||[]}
+function snack(m){const e=$("#sn");e.innerHTML=`<div class="sn">${esc(m)}</div>`;clearTimeout(snt);snt=setTimeout(()=>e.innerHTML="",2600)}
+const closeAll=()=>{$("#ov").innerHTML="";$("#bs").innerHTML=""};
+
+/* ---------- data helpers ---------- */
+const vi=()=>S.items.filter(i=>i.vis!="me"||i.o==ME.id);
+const vr=()=>S.rem.filter(r=>r.vis!="me"||r.o==ME.id);
+const who=id=>(V.m.find(m=>m.id==id)||{n:"Family"}).n;
+function occ(r,d){if(!r.rep)return r.date==d;if(d<r.date)return false;const a=new Date(r.date+"T00:00"),b=new Date(d+"T00:00");return r.rep=="daily"||(r.rep=="weekly"&&a.getDay()==b.getDay())||(r.rep=="monthly"&&a.getDate()==b.getDate())||(r.rep=="yearly"&&a.getDate()==b.getDate()&&a.getMonth()==b.getMonth())}
+function adv(d,rep){if(rep=="daily")d.setDate(d.getDate()+1);else if(rep=="weekly")d.setDate(d.getDate()+7);else if(rep=="monthly")d.setMonth(d.getMonth()+1);else d.setFullYear(d.getFullYear()+1)}
+function nextOcc(r){if(!r.rep)return r.date;const d=new Date(r.date+"T00:00"),t=new Date(TODAY+"T00:00");let n=0;while(d<t&&n<5000){adv(d,r.rep);n++}return iso(d)}
+const attn=()=>vi().filter(i=>i.date&&!NOALERT.includes(i.type)&&days(i.date)<=60).sort((a,b)=>days(a.date)-days(b.date));
+function sample(){const o=ME.id,I=(type,title,date,x={})=>({id:uid(),type,title,date,o,vis:"fam",sample:1,...x});return{rem:[{id:uid(),title:"Doctor appointment",date:TODAY,time:"10:00",o,vis:"fam",sample:1},{id:uid(),title:"Pick up groceries",date:TODAY,time:"18:30",o,vis:"fam",sample:1}],items:[
+I("id","Passport",dd(240),{note:"No. Z1234567"}),I("ins","Car insurance – Honda City",dd(35),{amount:14500,rep:"yearly",note:"Policy HC-88231"}),I("veh","Car service – Honda City",dd(12),{note:"Next service at 45,000 km"}),I("sub","Netflix",dd(1),{amount:649,rep:"monthly"}),I("sub","Spotify",dd(9),{amount:119,rep:"monthly"}),I("war","Washing machine warranty (LG)",dd(120),{note:"Invoice in Gmail"}),I("ins","Health insurance – Family",dd(75),{amount:22000,rep:"yearly"}),I("med","Blood test report",dd(-20),{note:"HbA1c normal"}),I("con","Dr. Ravi (Family doctor)","",{phone:"9123456780"}),I("exp","Groceries",dd(-35),{amount:3200}),I("exp","Electricity bill",dd(-4),{amount:1850}),I("exp","Groceries",dd(-2),{amount:2100})]}}
+
+/* ---------- reminders as real phone notifications ---------- */
+async function remind(){try{const LN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;if(!LN||!ME||!S.items)return;const p=await LN.requestPermissions();if(p.display!=="granted")return;const pe=await LN.getPending();if(pe.notifications.length)await LN.cancel(pe);const n=[],now=new Date();let k=1;
+vi().forEach(i=>{if(!i.date||NOALERT.includes(i.type))return;[7,0].forEach(b=>{const d=new Date(i.date+"T09:00:00");d.setDate(d.getDate()-b);if(d>now)n.push({id:k++,title:T[i.type][1]+(b?" due in 7 days":" due today"),body:i.title,schedule:{at:d,allowWhileIdle:true}})})});
+vr().forEach(r=>{let d=new Date(r.date+"T"+(r.time||"09:00")+":00");let g=0;while(d<=now&&r.rep&&g++<5000)adv(d,r.rep);if(d<=now)return;const s={at:d,allowWhileIdle:true};if(r.rep)s.every={daily:"day",weekly:"week",monthly:"month",yearly:"year"}[r.rep];n.push({id:k++,title:"Reminder",body:r.title,schedule:s})});
+if(n.length)await LN.schedule({notifications:n.slice(0,60)})}catch(e){}}
+
+/* ---------- auth ---------- */
+function keypad(){return`<div class="dots">${[0,1,2,3].map(i=>`<span class="${i<A.p.length?"f":""}"></span>`).join("")}</div><div class="err">${esc(A.err)}</div><div class="kp">${["1","2","3","4","5","6","7","8","9","","0","⌫"].map(k=>k===""?"<span></span>":`<button data-a="${k=="⌫"?"kb":"k"}" data-id="${k}">${k}</button>`).join("")}</div>`}
+function authUI(){let h;if(A.mode=="welcome")h=`<div class="auth"><div class="logo">${ic("lock")}</div><h1>LifeVault</h1><p>Everything important, in one private place.</p><div class="tf" style="text-align:left"><label>Your name</label><input id="nm" placeholder="e.g. Edwin" autocomplete="off"></div><button class="btn" data-a="wnext">Get started</button><p class="fine">No account and no server. Your data is encrypted on this phone. You can add family members after setup.</p></div>`;
+else if(A.mode=="pick")h=`<div class="auth"><div class="logo">${ic("lock")}</div><h1>Who’s using LifeVault?</h1><p>Choose your profile</p><div class="pick">${V.m.map(m=>`<button data-a="pickm" data-id="${m.id}"><span class="av big" style="background:${m.c}">${esc(m.n[0].toUpperCase())}</span>${esc(m.n)}</button>`).join("")}</div></div>`;
+else h=`<div class="auth"><h1>${A.mode=="new1"?"Create a 4-digit PIN":A.mode=="new2"?"Confirm your PIN":"Welcome back, "+esc(A.m.n)}</h1><p>${A.mode=="enter"?"Enter your PIN":"You’ll use it to unlock LifeVault. It can’t be reset, so remember it."}</p>${keypad()}${A.mode=="enter"&&V.m.length>1?`<p style="margin-top:22px"><button class="tb" data-a="back">Switch profile</button></p>`:""}</div>`;$("#app").innerHTML=h}
+async function submitPin(){const p=A.p;try{if(A.mode=="new1"){A.first=p;A.mode="new2";A.p="";A.err="";return authUI()}
+if(A.mode=="new2"){if(p!=A.first){A.mode="new1";A.p="";A.err="PINs didn’t match. Try again.";return authUI()}
+DKRAW=crypto.getRandomValues(new Uint8Array(32));DK=await crypto.subtle.importKey("raw",DKRAW,"AES-GCM",false,["encrypt","decrypt"]);const m={id:uid(),n:A.name,c:COLORS[0],a:1};m.w=await wrap(p);V={m:[m],d:null};ME=m;S=sample();await persist();return enter()}
+await unwrap(A.m,p);ME=A.m;V.m=V.m;await openData();enter()}catch(e){A.p="";A.err="Wrong PIN. Try again.";authUI()}}
+function enter(){view="home";A.p="";A.err="";render();remind()}
+function lockNow(){closeAll();ME=null;DK=null;DKRAW=null;S={items:[],rem:[]};A.p="";A.err="";if(V.m.length>1){A.mode="pick"}else{A.mode="enter";A.m=V.m[0]}authUI()}
+
+/* ---------- screens ---------- */
+const NAV=[["home","Home","home"],["vault","Vault","folder"],["rem","Reminders","bell"],["money","Money","wallet"],["ask","Ask","chat"]];
+const hdr=(t,s)=>`<header class="bar"><div class="grow"><div class="bt">${t}</div>${s?`<div class="bs">${s}</div>`:""}</div><button class="ib" data-a="family" aria-label="Family">${ic("people")}</button><button class="av" data-a="profile" style="background:${ME.c}">${esc(ME.n[0].toUpperCase())}</button></header>`;
+function rowI(i){const d=i.date&&!["exp","acc"].includes(i.type)?due(i.date):null;return`<div class="row" data-a="edit" data-id="${i.id}"><div class="lead">${T[i.type][0]}</div><div class="grow"><div class="t">${esc(i.title)}</div><div class="m">${esc([T[i.type][1],i.vis=="me"?"Only me":"",i.amount?inr(i.amount):"",i.phone||""].filter(Boolean).join(" · "))}</div></div>${d?`<span class="chip ${d[1]}">${d[0]}</span>`:i.type=="exp"?`<span class="chip n">${fmt(i.date).slice(0,6)}</span>`:""}</div>`}
+function rRow(r,d){const dn=r.dn==d;return`<div class="row" data-a="redit" data-id="${r.id}"><button class="ck ${dn?"on":""}" data-a="rdone" data-id="${r.id}" data-d="${d}" aria-label="Done">${dn?ic("check"):""}</button><div class="grow ${dn?"dn":""}"><div class="t">${esc(r.title)}</div><div class="m">${esc([d==TODAY?"":fmt(d),r.time,REP[r.rep],r.vis=="me"?"Only me":""].filter(Boolean).join(" · ")||"All day")}</div></div></div>`}
+function home(){const a=attn(),h=new Date().getHours(),g=h<12?"Good morning":h<17?"Good afternoon":"Good evening",tr=vr().filter(r=>occ(r,TODAY)).sort((x,y)=>(x.time||"").localeCompare(y.time||""));
+return hdr(g+", "+esc(ME.n.split(" ")[0]),new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"}))+`<main><section class="hero"><div class="hh"><span>Needs your attention</span><b>${a.length}</b></div>${a.slice(0,4).map(i=>`<div class="hr" data-a="edit" data-id="${i.id}"><span class="hi">${T[i.type][0]}</span><div class="grow"><div class="t">${esc(i.title)}</div><div class="m2">${days(i.date)<0?"Expired":"Due"} ${rel(i.date)}</div></div></div>`).join("")||`<div class="m2" style="padding:6px 14px 10px">You’re all caught up 🎉</div>`}</section>
+<h2>Today</h2><div class="card">${tr.map(r=>rRow(r,TODAY)).join("")||`<div class="empty">Nothing planned today</div>`}</div>
+<h2>Quick actions</h2><div class="qa">${[["rnew","","bell","Reminder"],["add","","folder","Add item"],["go","ask","chat","Ask"]] .map(x=>`<button data-a="${x[0]}" data-id="${x[1]}"><i>${ic(x[2])}</i>${x[3]}</button>`).join("")}</div></main>`}
+function vlist(){const q=SQ.toLowerCase(),l=vi().filter(i=>i.type!="exp"&&(flt=="all"||i.type==flt)&&(!q||(i.title+" "+(i.note||"")+" "+T[i.type][1]).toLowerCase().includes(q)));return l.length?`<div class="card">${l.map(rowI).join("")}</div>`:`<div class="card"><div class="empty">Nothing here yet. Tap Add item.</div></div>`}
+function vault(){return hdr("Vault","Encrypted on this phone")+`<main><div class="sb">${ic("search")}<input id="sq" placeholder="Search documents" value="${esc(SQ)}"></div><div class="fcs"><button class="fc ${flt=="all"?"on":""}" data-a="flt" data-id="all">All</button>${Object.keys(T).filter(k=>k!="exp").map(k=>`<button class="fc ${flt==k?"on":""}" data-a="flt" data-id="${k}">${T[k][0]} ${T[k][1]}</button>`).join("")}</div><div id="vl">${vlist()}</div></main>`}
+function remv(){const rs=vr(),od=rs.filter(r=>!r.rep&&r.date<TODAY&&r.dn!=r.date),td=rs.filter(r=>occ(r,TODAY)),up=rs.filter(r=>!occ(r,TODAY)&&(r.rep||r.date>TODAY)).map(r=>({r,d:nextOcc(r)})).sort((a,b)=>(a.d+(a.r.time||"")).localeCompare(b.d+(b.r.time||""))),sec=(t,h)=>h?`<h2>${t}</h2><div class="card">${h}</div>`:"";
+return hdr("Reminders","Your own tasks, events and reminders")+`<main>${sec("Overdue",od.map(r=>rRow(r,r.date)).join(""))}${sec("Today",td.map(r=>rRow(r,TODAY)).join(""))}${sec("Upcoming",up.map(x=>rRow(x.r,x.d)).join(""))}${!od.length&&!td.length&&!up.length?`<div class="card" style="margin-top:12px"><div class="empty">No reminders yet.<br>Tap Add reminder to create one.</div></div>`:""}</main>`}
+const mon=i=>i.rep=="monthly"?+i.amount||0:i.rep=="yearly"?(+i.amount||0)/12:0;
+function money(){const ym=TODAY.slice(0,7),I=vi(),ex=I.filter(i=>i.type=="exp").sort((a,b)=>b.date.localeCompare(a.date)),sp=ex.filter(i=>i.date.startsWith(ym)).reduce((s,i)=>s+(+i.amount||0),0),subs=I.filter(i=>i.type=="sub"),up=I.filter(i=>i.amount&&i.type!="exp"&&i.date&&days(i.date)<=30).sort((a,b)=>days(a.date)-days(b.date)),box=h=>`<div class="card">${h||`<div class="empty">Nothing here</div>`}</div>`;
+return hdr("Money","Spending and payments")+`<main><div class="kpi"><div><small>Spent this month</small><b>${inr(sp)}</b></div><div><small>Subscriptions / month</small><b>${inr(subs.reduce((s,i)=>s+mon(i),0))}</b></div></div><h2>Due in 30 days</h2>${box(up.map(i=>rowI(i)+(i.rep?`<div style="padding:0 16px 10px 72px"><button class="fc" data-a="paid" data-id="${i.id}">Mark paid / renewed</button></div>`:"")).join(""))}<h2>Subscriptions</h2>${box(subs.map(rowI).join(""))}<h2>Expenses</h2>${box(ex.slice(0,12).map(rowI).join(""))}</main>`}
+function askV(){return hdr("Ask MyLife","Answers from your own vault, offline")+`<main>${chat.length?chat.map(m=>`<div class="bub ${m.r}">${m.h}</div>`).join(""):`<div class="fcs wrap">${["When does my car insurance expire?","How much did I spend last month?","Show me all documents related to my car","What payments are due this week?","What are my reminders today?","My washing machine isn’t working","What do I need before travelling to Japan?"].map(q=>`<button class="fc" data-a="q" data-id="${esc(q)}">${esc(q)}</button>`).join("")}</div>`}<div style="height:70px"></div></main><div class="askbar"><input id="q" placeholder="Ask about your life…" enterkeyhint="send" autocomplete="off"><button class="send" data-a="askgo" aria-label="Send">${ic("send")}</button></div>`}
+const FABL={vault:["add","Add item"],rem:["rnew","Add reminder"],money:["add","Add expense"],home:["menu","Add"]};
+function render(){if(!ME)return authUI();const f=FABL[view];$("#app").innerHTML=({home,vault,rem:remv,money,ask:askV})[view]()+(f?`<button class="fab" data-a="${f[0]}" data-id="${view}">${ic("add")}${f[1]}</button>`:"")+`<nav class="nav">${NAV.map(n=>`<button data-a="go" data-id="${n[0]}" class="${view==n[0]?"on":""}"><i>${ic(n[2])}</i>${n[1]}</button>`).join("")}</nav>`;if(view=="ask")window.scrollTo(0,document.body.scrollHeight);else window.scrollTo(0,0)}
+
+/* ---------- overlays ---------- */
+function ov(title,body,save,id){$("#ov").innerHTML=`<div class="page"><header class="bar"><button class="ib" data-a="close" aria-label="Close">${ic("close")}</button><div class="bt grow">${title}</div>${save?`<button class="tb" data-a="${save}" data-id="${id||""}">Save</button>`:""}</header><div class="pg">${body}</div></div>`}
+function bs(h){$("#bs").innerHTML=`<div class="scrim" data-a="scrim"><div class="sheet">${h}</div></div>`}
+const tf=(id,l,val,x="")=>`<div class="tf"><label>${l}</label><input id="${id}" value="${esc(val)}" ${x}></div>`;
+const chips=(g,opts,cur)=>`<input type="hidden" id="h_${g}" value="${esc(cur)}"><div class="fcs ${g=="type"?"":"wrap"}">${opts.map(o=>`<button class="fc ${cur==o[0]?"on":""}" data-a="pick" data-g="${g}" data-id="${o[0]}">${o[1]}</button>`).join("")}</div>`;
+const VIS=[["fam","Family can see"],["me","Only me"]];
+function itemForm(it){const n=!it;it=it||{type:view=="money"?"exp":"doc",vis:"fam",date:"",o:ME.id};ov(n?"Add to vault":"Edit item",`<label class="bs" style="margin-left:4px">Type</label>${chips("type",Object.keys(T).map(k=>[k,T[k][0]+" "+T[k][1]]),it.type)}${tf("f_title","Title",it.title||"",'placeholder="e.g. Car insurance"')}<div class="tf"><label>Expiry / due / payment date</label><input id="f_date" type="date" value="${it.date||""}"></div>${tf("f_amt","Amount (₹)",it.amount||"",'type="number" inputmode="decimal"')}<label class="bs" style="margin-left:4px">Repeats</label>${chips("rep",[["","Never"],["monthly","Monthly"],["yearly","Yearly"]],it.rep||"")}<div id="f_ph" style="display:${it.type=="con"?"block":"none"}">${tf("f_phone","Phone",it.phone||"",'inputmode="tel"')}</div><div class="tf"><label>Notes (policy no., where the paper copy is…)</label><textarea id="f_note" rows="3">${esc(it.note||"")}</textarea></div><label class="bs" style="margin-left:4px">Visibility</label>${chips("vis",VIS,it.vis||"fam")}${n?"":`<div style="display:grid;gap:10px;margin-top:10px"><button class="btn t2" data-a="share" data-id="${it.id}">Share summary</button><button class="btn d" data-a="del" data-id="${it.id}">Delete</button></div>`}`,"saveitem",it.id)}
+function remForm(r){const n=!r;r=r||{date:TODAY,time:"",rep:"",vis:"fam"};ov(n?"New reminder":"Edit reminder",`${tf("r_title","What do you want to remember?",r.title||"",'placeholder="e.g. Pay school fees"')}<div class="tf"><label>Date</label><input id="r_date" type="date" value="${r.date}"></div><div class="tf"><label>Time (optional)</label><input id="r_time" type="time" value="${r.time||""}"></div><label class="bs" style="margin-left:4px">Repeat</label>${chips("rrep",[["","Never"],["daily","Daily"],["weekly","Weekly"],["monthly","Monthly"],["yearly","Yearly"]],r.rep||"")}<div class="tf"><label>Note</label><textarea id="r_note" rows="3">${esc(r.note||"")}</textarea></div><label class="bs" style="margin-left:4px">Visibility</label>${chips("rvis",VIS,r.vis||"fam")}${n?"":`<div style="margin-top:10px"><button class="btn d" data-a="rdel" data-id="${r.id}">Delete</button></div>`}`,"saverem",r.id)}
+function familyPage(){const cons=vi().filter(i=>i.type=="con");ov("Family",`<h2>Members</h2><div class="card">${V.m.map(m=>`<div class="row"><span class="av big" style="background:${m.c}">${esc(m.n[0].toUpperCase())}</span><div class="grow"><div class="t">${esc(m.n)}${m.id==ME.id?" (you)":""}</div><div class="m">${m.a?"Admin":"Member"}</div></div>${ME.a&&m.id!=ME.id?`<button class="fc" data-a="rmm" data-id="${m.id}">Remove</button>`:""}</div>`).join("")}<div class="row" data-a="addm"><div class="lead">${ic("add")}</div><div class="grow t">Add family member</div></div></div><h2>Emergency contacts</h2><div class="card">${cons.map(c=>`<div class="row" data-a="edit" data-id="${c.id}"><div class="lead">☎️</div><div class="grow"><div class="t">${esc(c.title)}</div><div class="m">${esc(c.phone||"")}</div></div>${c.phone?`<a class="tb" href="tel:${esc(c.phone)}">Call</a>`:""}</div>`).join("")||`<div class="empty">Add contacts from the Vault tab.</div>`}</div><h2>Shared with family</h2><div class="card">${vi().filter(i=>i.vis!="me"&&!["exp","con"].includes(i.type)).map(rowI).join("")||`<div class="empty">Nothing shared yet.</div>`}</div><p class="m" style="margin:14px 4px">Each person has their own PIN on this phone. Items marked “Only me” are hidden from other profiles.</p>`)}
+function profile(){bs(`<div class="ph"><div class="av big" style="background:${ME.c}">${esc(ME.n[0].toUpperCase())}</div><div class="grow"><div class="t">${esc(ME.n)}</div><div class="m">${ME.a?"Admin":"Member"} · ${V.m.length} in this vault</div></div></div>${[["switch","people","Lock / switch profile",1],["addm","add","Add family member",ME.a],["chpin","lock","Change my PIN",1],["backup","share","Backup & restore",1],["clearsample","del","Remove sample data",1],["wipe","del","Erase everything",ME.a]].filter(x=>x[3]).map(x=>`<div class="row" data-a="${x[0]}"><div class="lead">${ic(x[1])}</div><div class="grow t">${x[2]}</div></div>`).join("")}`)}
+const pinF=()=>`<div class="tf"><label>4-digit PIN</label><input id="np" type="password" inputmode="numeric" maxlength="4" placeholder="••••"></div>`;
+
 /* ---------- actions ---------- */
-function persist(){save();render()}
 const byId=id=>S.items.find(i=>i.id==id);
-function advance(i){const d=new Date(i.date+"T00:00");if(i.rep=="monthly")d.setMonth(d.getMonth()+1);else d.setFullYear(d.getFullYear()+1);i.date=iso(d)}
-function doAsk(q){q=(q||$("#q").value).trim();if(!q)return;chat.push({r:"u",h:esc(q)},{r:"a",h:answer(q)});render()}
-document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id;if(b.tagName=="INPUT"&&a!="tt")return;
-if(a=="setup")return doSetup();if(a=="unlock")return doUnlock();
-if(a=="go"){tab=id;render()}
+function doAsk(t){t=(t||v("q")).trim();if(!t)return;const l=t.toLowerCase();let h;if(/remind|appointment|event|schedule|agenda|what.*(today|tomorrow)/.test(l)&&!/payment|bill|due/.test(l)){const d=/tomorrow/.test(l)?dd(1):TODAY,rs=vr().filter(r=>occ(r,d));h=rs.length?`<b>${d==TODAY?"Today":"Tomorrow"}</b>`+li(rs.map(r=>(r.time?r.time+" ":"")+esc(r.title))):"Nothing scheduled "+(d==TODAY?"today":"tomorrow")+". Open Reminders to add one."}else h=answer(t);chat.push({r:"u",h:esc(t)},{r:"a",h});render()}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+if(a=="scrim"){if(e.target===b)$("#bs").innerHTML="";return}
+if(a=="wnext"){const n=v("nm").trim();if(!n)return snack("Enter your name");A={mode:"new1",p:"",first:"",name:n,err:"",m:null};return authUI()}
+if(a=="k"){if(A.p.length<4){A.p+=id;authUI();if(A.p.length==4)setTimeout(submitPin,120)}return}
+if(a=="kb"){A.p=A.p.slice(0,-1);return authUI()}
+if(a=="pickm"){A={mode:"enter",p:"",first:"",name:"",err:"",m:V.m.find(m=>m.id==id)};return authUI()}
+if(a=="back"){A.mode="pick";A.p="";A.err="";return authUI()}
+if(!ME)return;
+if(a=="go"){view=id;SQ="";render()}
 else if(a=="flt"){flt=id;render()}
-else if(a=="add")form();else if(a=="edit")form(byId(id));
-else if(a=="close"){if(e.target.closest(".sheet")&&!b.classList.contains("btn"))return;$("#sheet").innerHTML=""}
-else if(a=="saveitem"){const t=$("#f_title").value.trim();if(!t)return toast("Add a title");const o={type:$("#f_type").value,title:t,date:$("#f_date").value,amount:$("#f_amt").value,rep:$("#f_rep").value,person:$("#f_person").value||"Me",phone:$("#f_phone")?$("#f_phone").value:"",note:$("#f_note").value};if(id)Object.assign(byId(id),o,{sample:0});else S.items.push({id:uid(),...o});$("#sheet").innerHTML="";persist()}
-else if(a=="del"){S.items=S.items.filter(i=>i.id!=id);$("#sheet").innerHTML="";persist()}
-else if(a=="share"){const i=byId(id),tx=`${i.title}\n${i.date?"Date: "+fmt(i.date)+"\n":""}${i.amount?"Amount: "+inr(i.amount)+"\n":""}${i.note||""}`;try{if(navigator.share)await navigator.share({title:i.title,text:tx});else{await navigator.clipboard.writeText(tx);toast("Copied to share")}}catch(x){}}
-else if(a=="paid"){advance(byId(id));toast("Updated to next date");persist()}
-else if(a=="addtask")taskForm();
-else if(a=="savetask"){const t=$("#t_t").value.trim();if(!t)return toast("Add a task");S.tasks.push({id:uid(),t,time:$("#t_time").value,date:$("#t_date").value||TODAY});$("#sheet").innerHTML="";persist()}
-else if(a=="tt"){const t=S.tasks.find(x=>x.id==id);t.done=!t.done;persist()}
-else if(a=="td"){S.tasks=S.tasks.filter(x=>x.id!=id);persist()}
+else if(a=="family")familyPage();
+else if(a=="profile")profile();
+else if(a=="menu")bs(`<h2 style="margin-top:0">Add</h2>${[["rnew","bell","Reminder or event"],["add","folder","Document or item"],["addx","wallet","Expense"]].map(x=>`<div class="row" data-a="${x[0]}"><div class="lead">${ic(x[1])}</div><div class="grow t">${x[2]}</div></div>`).join("")}`);
+else if(a=="add"){$("#bs").innerHTML="";itemForm()}
+else if(a=="addx"){$("#bs").innerHTML="";view="money";itemForm()}
+else if(a=="rnew"){$("#bs").innerHTML="";remForm()}
+else if(a=="edit"){$("#bs").innerHTML="";itemForm(byId(id))}
+else if(a=="redit")remForm(S.rem.find(r=>r.id==id));
+else if(a=="close"){closeAll()}
+else if(a=="pick"){const g=b.dataset.g;$("#h_"+g).value=id;b.parentNode.querySelectorAll(".fc").forEach(x=>x.classList.toggle("on",x===b));if(g=="type")$("#f_ph").style.display=id=="con"?"block":"none"}
+else if(a=="saveitem"){const t=v("f_title").trim();if(!t)return snack("Please add a title");const ty=v("h_type"),o={type:ty,title:t,date:v("f_date")||(ty=="exp"?TODAY:""),amount:v("f_amt"),rep:v("h_rep"),phone:ty=="con"?v("f_phone"):"",note:v("f_note"),vis:v("h_vis")||"fam"};if(id)Object.assign(byId(id),o,{sample:0});else S.items.push({id:uid(),o:ME.id,...o});closeAll();await persist();render();snack("Saved")}
+else if(a=="saverem"){const t=v("r_title").trim();if(!t)return snack("Please enter a title");if(!v("r_date"))return snack("Choose a date");const o={title:t,date:v("r_date"),time:v("r_time"),rep:v("h_rrep"),note:v("r_note"),vis:v("h_rvis")||"fam"};if(id)Object.assign(S.rem.find(r=>r.id==id),o,{sample:0});else S.rem.push({id:uid(),o:ME.id,...o});closeAll();await persist();render();snack("Reminder saved")}
+else if(a=="del"||a=="rdel"){if(b.dataset.c!="1"){b.dataset.c="1";b.textContent="Tap again to confirm";return}if(a=="del")S.items=S.items.filter(i=>i.id!=id);else S.rem=S.rem.filter(r=>r.id!=id);closeAll();await persist();render()}
+else if(a=="rdone"){const r=S.rem.find(x=>x.id==id);r.dn=r.dn==b.dataset.d?"":b.dataset.d;await persist();render()}
+else if(a=="paid"){const i=byId(id),d=new Date(i.date+"T00:00");adv(d,i.rep);i.date=iso(d);await persist();render();snack("Moved to next date")}
+else if(a=="share"){const i=byId(id),tx=`${i.title}\n${i.date?"Date: "+fmt(i.date)+"\n":""}${i.amount?"Amount: "+inr(i.amount)+"\n":""}${i.note||""}`;try{if(navigator.share)await navigator.share({title:i.title,text:tx});else{await navigator.clipboard.writeText(tx);snack("Copied")}}catch(x){}}
 else if(a=="q")doAsk(id);else if(a=="askgo")doAsk();
-else if(a=="tip"){const k=id=="washing"||TIPS[id]?id:"";chat=[{r:"a",h:tipHTML(k)}];tab="ask";render()}
-else if(a=="more")more();
-else if(a=="bkcopy"){const tx=JSON.stringify(S);try{await navigator.clipboard.writeText(tx);toast("Backup copied")}catch(x){$("#bk").value=tx;$("#bk").select();toast("Select and copy the text")}}
-else if(a=="bkrestore"){try{const o=JSON.parse($("#bk").value);if(!Array.isArray(o.items))throw 0;S={items:o.items,tasks:o.tasks||[]};$("#sheet").innerHTML="";persist();toast("Restored")}catch(x){toast("That isn’t a valid backup")}}
-else if(a=="clearsample"){S.items=S.items.filter(i=>!i.sample);S.tasks=S.tasks.filter(t=>t.date!=TODAY||!["Doctor appointment","Pick up groceries"].includes(t.t));$("#sheet").innerHTML="";persist()}
-else if(a=="lockn"){KEY=null;S={items:[],tasks:[]};$("#sheet").innerHTML="";lockUI(false)}
-else if(a=="wipe"){if(confirm("Erase all data on this phone? This can’t be undone.")){try{localStorage.removeItem("lv")}catch(x){}KEY=null;lockUI(true)}}});
-document.addEventListener("keydown",e=>{if(e.key=="Enter"){if($("#pin"))$("#pin").nextElementSibling&&document.querySelector('[data-a="setup"],[data-a="unlock"]').click();else if($("#q"))doAsk()}});
-document.addEventListener("change",e=>{if(e.target.matches(".tk input"))e.target.click&&0});
-(function boot(){let has=false;try{has=!!localStorage.getItem("lv")}catch(e){}if(!window.crypto||!crypto.subtle){$("#app").innerHTML="<div class='lock'><h1>Secure context needed</h1><p class='sub'>Open this page over https in Chrome.</p></div>";return}lockUI(!has)})();
+else if(a=="switch")lockNow();
+else if(a=="addm"){$("#bs").innerHTML="";ov("Add family member",`<p class="m">They get their own profile and PIN on this phone.</p>${tf("mn","Name","",'placeholder="e.g. Priya"')}${pinF()}`,"savem")}
+else if(a=="savem"){const n=v("mn").trim(),p=v("np");if(!n||!/^\d{4}$/.test(p))return snack("Enter a name and a 4-digit PIN");V.m.push({id:uid(),n,c:COLORS[V.m.length%COLORS.length],a:0,w:await wrap(p)});closeAll();await persist();snack(n+" added")}
+else if(a=="rmm"){if(b.dataset.c!="1"){b.dataset.c="1";b.textContent="Confirm";return}V.m=V.m.filter(m=>m.id!=id);S.items=S.items.filter(i=>!(i.o==id&&i.vis=="me"));S.rem=S.rem.filter(r=>!(r.o==id&&r.vis=="me"));await persist();familyPage()}
+else if(a=="chpin"){$("#bs").innerHTML="";ov("Change my PIN",pinF(),"savepin")}
+else if(a=="savepin"){const p=v("np");if(!/^\d{4}$/.test(p))return snack("Enter 4 digits");ME.w=await wrap(p);closeAll();await persist();snack("PIN changed")}
+else if(a=="backup"){$("#bs").innerHTML="";ov("Backup & restore",`<p class="m">Copy this text and keep it in your own email, notes or Drive. It is not encrypted, so store it safely.</p><div class="tf"><textarea id="bk" rows="8"></textarea></div><div style="display:grid;gap:10px"><button class="btn" data-a="bkcopy">Copy backup</button><button class="btn t2" data-a="bkrest">Restore from pasted text</button></div>`);$("#bk").value=JSON.stringify(S)}
+else if(a=="bkcopy"){try{await navigator.clipboard.writeText(v("bk"));snack("Backup copied")}catch(x){$("#bk").select();snack("Select and copy the text")}}
+else if(a=="bkrest"){try{const o=JSON.parse(v("bk"));if(!Array.isArray(o.items))throw 0;S={items:o.items,rem:o.rem||[]};closeAll();await persist();render();snack("Restored")}catch(x){snack("That isn’t a valid backup")}}
+else if(a=="clearsample"){S.items=S.items.filter(i=>!i.sample);S.rem=S.rem.filter(r=>!r.sample);closeAll();await persist();render()}
+else if(a=="wipe"){if(b.dataset.c!="1"){b.dataset.c="1";b.querySelector(".t").textContent="Tap again to erase everything";return}try{localStorage.removeItem("lv2")}catch(x){}V=null;ME=null;closeAll();A={mode:"welcome",p:"",first:"",name:"",err:"",m:null};authUI()}});
+document.addEventListener("input",e=>{if(e.target.id=="sq"){SQ=e.target.value;$("#vl").innerHTML=vlist()}});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.id=="q")doAsk()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)away=Date.now();else if(ME&&away&&Date.now()-away>120000)lockNow()});
+try{Capacitor.Plugins.App.addListener("backButton",()=>{if($("#ov").innerHTML||$("#bs").innerHTML)closeAll();else if(ME&&view!="home"){view="home";render()}else Capacitor.Plugins.App.exitApp()})}catch(e){}
+(function boot(){if(!window.crypto||!crypto.subtle){$("#app").innerHTML="<div class='auth'><h1>Secure context needed</h1></div>";return}try{V=JSON.parse(localStorage.getItem("lv2"))}catch(e){V=null}if(V&&V.m&&V.m.length){if(V.m.length==1)A={mode:"enter",p:"",first:"",name:"",err:"",m:V.m[0]};else A.mode="pick"}else{V=null;A.mode="welcome"}authUI()})();
 </script>
 </body>
 </html>
